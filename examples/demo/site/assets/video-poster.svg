@@ -1,10 +1,10 @@
 <!-- Site template by Seif Hashish. Copyright (c) 2026 Seif Hashish. MIT License, see LICENSE. -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="Tidewell in ninety seconds">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="Your Product in ninety seconds">
   <rect width="1280" height="720" fill="#0c1412"/>
   <g fill="none" stroke="#6fd6c0" stroke-width="10" stroke-linecap="round" transform="translate(96 150)">
     <path d="M0 80c40-60 80-60 120 0s80 60 120 0"/>
     <path d="M0 0c40-60 80-60 120 0s80 60 120 0" opacity=".5"/>
   </g>
-  <text x="96" y="470" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="96" font-weight="600" fill="#eaf2ee" letter-spacing="-3">Tidewell</text>
+  <text x="96" y="470" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="96" font-weight="600" fill="#eaf2ee" letter-spacing="-3">Your Product</text>
   <text x="100" y="540" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="40" fill="#86998f">in ninety seconds</text>
 </svg>

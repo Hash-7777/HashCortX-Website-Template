@@ -1,6 +1,6 @@
 {
-  "name": "Tidewell",
-  "short_name": "Tidewell",
+  "name": "Your Product",
+  "short_name": "Your Product",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#f5f8f6",

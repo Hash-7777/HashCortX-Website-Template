@@ -66,12 +66,12 @@ Most landing-page templates look like landing-page templates. This one is built 
 
 ## See it built
 
-A small demo site, made with this template and nothing else: [examples/demo](examples/demo). **Tidewell** is a made-up notes app. Its words, palette, favicon, social banner and video poster are its own, and its structure and code are the template's. It shows what an adapted site looks like, and it passes the same `npm run check` as the template.
+A small demo site, made with this template and nothing else: [examples/demo](examples/demo). The product in it is a made-up notes app, named "Your Product" like the template's own placeholder. Its words, palette, favicon, social banner and video poster are its own, and its structure and code are the template's. It shows what an adapted site looks like, and it passes the same `npm run check` as the template.
 
 <table>
 <tr>
-<td width="50%"><img src="docs/assets/demo-light.png" alt="The Tidewell demo site in light mode: a headline with a marker highlight, a drawn app screenshot, figures and features" width="100%"></td>
-<td width="50%"><img src="docs/assets/demo-dark.png" alt="The Tidewell demo site in dark mode" width="100%"></td>
+<td width="50%"><img src="docs/assets/demo-light.png" alt="The demo site in light mode: a headline with a marker highlight, a drawn app screenshot, figures and features" width="100%"></td>
+<td width="50%"><img src="docs/assets/demo-dark.png" alt="The demo site in dark mode" width="100%"></td>
 </tr>
 </table>
 

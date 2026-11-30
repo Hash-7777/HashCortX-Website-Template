@@ -1,5 +1,5 @@
 <!-- Site template by Seif Hashish. Copyright (c) 2026 Seif Hashish. MIT License, see LICENSE. -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-label="A drawn picture of Tidewell: a list of notes on the left and an open note on the right">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-label="A drawn picture of Your Product: a list of notes on the left and an open note on the right">
   <rect width="1600" height="1000" fill="#eaf1ee"/>
   <g font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
     <rect x="80" y="80" width="1440" height="840" rx="14" fill="#fcfefd" stroke="#c3d0ca" stroke-width="2"/>

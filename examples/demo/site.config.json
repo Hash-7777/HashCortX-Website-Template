@@ -1,10 +1,13 @@
 {
-  "name": "Tidewell",
+  "name": "Your Product",
   "url": "https://demo.example.com",
   "language": "en",
-  "title": "Tidewell: a quiet notes app that keeps everything on your device",
-  "description": "Tidewell is a free, open-source notes app for people who want their writing to stay on their own computer. No account, no sync service, no tracking.",
-  "themeColor": { "light": "#f5f8f6", "dark": "#0c1412" },
+  "title": "Your Product: a quiet notes app that keeps everything on your device",
+  "description": "Your Product is a free, open-source notes app for people who want their writing to stay on their own computer. No account, no sync service, no tracking.",
+  "themeColor": {
+    "light": "#f5f8f6",
+    "dark": "#0c1412"
+  },
   "category": "ProductivityApplication",
   "systems": "macOS, Windows, Linux",
   "price": "0",
@@ -13,12 +16,12 @@
     "image": "assets/social-card.png",
     "width": 1200,
     "height": 630,
-    "alt": "Tidewell: a quiet notes app that keeps everything on your device",
+    "alt": "Your Product: a quiet notes app that keeps everything on your device",
     "twitterHandle": ""
   },
   "banner": {
     "enabled": true,
-    "text": "This is a demo site built from the template. Tidewell is a made-up product.",
+    "text": "This is a demo site built from the template. The product is made up.",
     "linkText": "Back to the template",
     "href": "https://github.com/Hash-7777/HashCortX-Website-Template"
   },
@@ -32,7 +35,7 @@
   "videos": [
     {
       "id": "YOUR_VIDEO_ID",
-      "title": "Tidewell in ninety seconds",
+      "title": "Your Product in ninety seconds",
       "description": "Write a note, link it to another, and find it again by what it says.",
       "duration": "1:30",
       "isoDuration": "PT1M30S",
