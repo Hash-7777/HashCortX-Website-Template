@@ -236,7 +236,7 @@
         if (intro < 1) { intro = Math.min(1, intro + 0.02); moving = true; }
         if (!moving && !ripples.length && intro >= 1) {
           /* everything is at rest: hand over to the page's own dots */
-          ctx.clearRect(0, 0, W, CH); showStatic(); full = false; last = null;
+          ctx.clearRect(0, 0, W, CH); showStatic(); show(false); full = false; last = null;
           return active;
         }
         full = true;
@@ -256,15 +256,18 @@
       ctx.fillStyle = bg; ctx.fillRect(x0, y0, x1 - x0, y1 - y0);
       moving = paint(list, now, pcx, pcy, false);
       ctx.restore();
-      if (!moving && !active) { ctx.clearRect(x0, y0, x1 - x0, y1 - y0); last = null; return false; }
+      if (!moving && !active) { ctx.clearRect(x0, y0, x1 - x0, y1 - y0); show(false); last = null; return false; }
       /* next frame must repaint wherever glow, lines or moving dots are now */
       last = active || moving ? union(here, moving ? box : null) : null;
       return moving;
     }
     function loop(now) { if (draw(now || performance.now())) raf(loop); else running = false; }
-    function kick() { if (!running) { running = true; raf(loop); } }
+    /* the canvas is a compositor layer only while it has something to show; at rest it is removed,
+       so on a touch screen scrolling moves nothing but the page's own picture of dots */
+    function show(on) { canvas.style.display = on ? "block" : "none"; }
+    function kick() { if (!running) { running = true; show(true); raf(loop); } }
     colours(); build();
-    if (reduce) { intro = 1; showStatic(); }
+    if (reduce) { intro = 1; showStatic(); show(false); }
     else kick();
     /* while the page scrolls the cursor effects rest, so nothing but the browser moves; they come
        back a moment after the scrolling stops */
@@ -290,12 +293,16 @@
     /* on a touch screen the finger is the cursor: the dots light up and part around
        it while it rests; they stay still while the page scrolls */
     if (!reduce) {
+      var tx0 = 0, ty0 = 0, tScroll = false;
       var onTouch = function (e) {
         var t = e.touches && e.touches[0];
         if (!t) return;
+        if (e.type === "touchstart") { tx0 = t.clientX; ty0 = t.clientY; tScroll = false; }
+        else if (!tScroll && (Math.abs(t.clientX - tx0) > 8 || Math.abs(t.clientY - ty0) > 8)) { tScroll = true; active = false; kick(); }
+        if (tScroll) return;
         px = t.clientX; py = t.clientY; active = !scrolling; kick();
       };
-      var offTouch = function (e) { if (!e.touches || !e.touches.length) { active = false; kick(); } };
+      var offTouch = function (e) { if (!e.touches || !e.touches.length) { tScroll = false; active = false; kick(); } };
       window.addEventListener("touchstart", onTouch, { passive: true });
       window.addEventListener("touchmove", onTouch, { passive: true });
       window.addEventListener("touchend", offTouch, { passive: true });
@@ -304,7 +311,12 @@
     var rt;
     window.addEventListener("resize", function () {
       window.clearTimeout(rt);
-      rt = window.setTimeout(function () { build(); if (!reduce) kick(); }, 120);
+      rt = window.setTimeout(function () {
+        /* mobile browsers resize the page a little as their address bar hides and shows while scrolling:
+           rebuild only for a real change of screen, so scrolling never restarts the dots */
+        if (Math.abs(window.innerWidth - W) < 2 && Math.abs(window.innerHeight - H) < 160) return;
+        build(); if (!reduce) kick();
+      }, 120);
     });
     new MutationObserver(function () { colours(); full = true; if (!reduce) { draw(performance.now()); kick(); } })
       .observe(root, { attributes: true, attributeFilter: ["data-theme"] });

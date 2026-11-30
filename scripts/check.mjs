@@ -135,6 +135,8 @@ for (const dir of projects) {
   }
   test(/deviceMemory/.test(js) && /hardwareConcurrency/.test(js), at('main.js must keep the weak-machine check that lowers the dot canvas resolution'));
   test(/prefers-reduced-motion/.test(js) && /prefers-reduced-motion/.test(css), at('reduced motion must be honoured in both main.js and styles.css'));
+  test(/Math\.abs\(window\.innerWidth - W\)/.test(js), at('main.js must keep the guard that ignores address-bar resizes'));
+  test(/@media \(max-width: 600px\)[^}]*\.dd-menu \{[^}]*position: fixed/.test(css), at('styles.css must keep the small-screen rule that keeps the dropdown on screen'));
   test(/passive: true/.test(js), at('scroll and pointer listeners must be passive'));
   test(/__siteReady/.test(js) && /__siteReady/.test(boot), at('boot.js safety net and main.js ready flag must both be kept'));
   test(/\.reveal\.pending/.test(css), at('reveal blocks must be visible by default and hidden only once marked pending'));

@@ -91,6 +91,7 @@ Keep these true:
 - **One thumbnail per video, everywhere.** The poster on the page, the thumbnail in the structured data and the thumbnail on the video service should be the same picture. Search engines recommend using the same thumbnail address across all of them.
 - **Keep posters current.** A result can keep showing an old video thumbnail until the page is crawled again. If you replace a poster, update the page, the structured data and the sitemap date together, and remove the old file.
 - **Put the video on the page that is about it.** A video that is only a link away is not a video on the page.
+- **Poster or card in search results.** Search engines may use any indexable image on the page as the page's preview, including a video poster, even when a social card is declared. They document the page's declared image and the main-image markup as hints, not orders. If you want the card to be the preview, show posters as CSS background images (search engines do not index CSS images) and keep the card in `og:image` and in the structured data.
 - **Self-hosting.** To host the file yourself, replace the tile with a `<video controls preload="none" poster="...">` element, keep the structured data, and give `contentUrl` the file's address.
 
 ## Links
@@ -146,6 +147,8 @@ The page is built to stay light on a weak phone, an old laptop and a machine wit
 - **Reduced motion is honoured.** Visitors who ask for less motion get no opening wave, no ripples, no rising blocks and no marker wipe, and the dots stay as a still picture.
 - **Fonts and videos wait.** Fonts load after the first paint with system fonts as the fallback, and a video loads nothing until it is played.
 - **Listeners are passive.** Scroll, pointer and touch listeners never block scrolling.
+- **Touch screens.** A finger that moves more than a few pixels is a scroll, not a cursor, so the dot effects switch off for that touch. The dot canvas is removed from the page whenever nothing is drawn on it, so scrolling moves only the page's own picture of dots. A mobile browser's address bar hiding and showing resizes the page by a few dozen pixels; the canvas ignores height-only changes like that and rebuilds only when the width changes or the screen really resizes.
+- **Phones.** The header fits at 320 pixels wide, the dropdown list becomes as wide as the screen so it cannot open off the edge, and nothing makes the page scroll sideways. Test these three at 320, 360 and 390 pixels before you ship.
 
 When you add something new, keep to the same rules: animate `transform` and `opacity` only, avoid blur and blend modes, and test on the slowest device you have.
 

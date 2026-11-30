@@ -182,6 +182,7 @@ code, kbd { font-family: var(--mono); font-size: .92em; }
 .field-bg.on { opacity: 1; }
 @media print { .field, .field-bg { display: none; } }
 
+
 /* ------------------------------------------------------------------
    6d. Dropdown list: a pill that opens a short list of links.
    ------------------------------------------------------------------ */
@@ -200,6 +201,11 @@ code, kbd { font-family: var(--mono); font-size: .92em; }
 .dd-menu a span { font-size: 12.5px; color: var(--muted); }
 .dd-menu a::after { content: ""; position: absolute; right: 14px; top: 50%; width: 7px; height: 7px; border-top: 1.5px solid var(--muted); border-right: 1.5px solid var(--muted); transform: translate(-4px, -50%) rotate(45deg); opacity: 0; transition: opacity .15s, transform .2s var(--ease); }
 .dd-menu a:hover::after, .dd-menu a:focus-visible::after { opacity: 1; transform: translate(0, -50%) rotate(45deg); }
+
+/* On a small screen the list is as wide as the screen, so it can never open off the edge. */
+@media (max-width: 600px) {
+  .dd-menu { position: fixed; left: 16px; right: 16px; top: 72px; width: auto; max-height: calc(100vh - 96px); }
+}
 
 /* ------------------------------------------------------------------
    6e. Scroll bars: slim, rounded, quiet until you reach for them.
@@ -269,6 +275,15 @@ code, kbd { font-family: var(--mono); font-size: .92em; }
   .top-in { gap: 12px; }
   .top-actions { gap: 8px; }
   .wordmark { font-size: 18px; }
+}
+/* the narrowest phones: slimmer side margins and a compact header */
+@media (max-width: 360px) {
+  .wrap { width: calc(100% - 32px); }
+  .top-in { gap: 8px; }
+  .top-actions { gap: 6px; }
+  .wordmark { font-size: 16px; }
+  .dd-pill { height: 34px; padding: 0 8px 0 12px; font-size: 13px; }
+  .theme-btn, .menu-btn { width: 34px; height: 34px; }
 }
 @media print {
   .top, .theme-btn, .menu-btn, .copy { display: none !important; }
