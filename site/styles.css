@@ -96,7 +96,7 @@ code, kbd { font-family: var(--mono); font-size: .92em; }
    ------------------------------------------------------------------ */
 .top { position: sticky; top: 0; z-index: 100; background: var(--bg); border-bottom: 1px solid var(--line); }
 .top-in { display: flex; align-items: center; gap: 28px; height: 68px; }
-.wordmark { font: 600 20px/1 var(--sans); color: var(--text); letter-spacing: -.02em; }
+.wordmark { font: 600 20px/1 var(--sans); color: var(--text); letter-spacing: -.02em; white-space: nowrap; }
 .wordmark:hover { text-decoration: none; }
 .nav { display: flex; gap: 24px; margin-left: 8px; }
 .nav a { color: var(--muted); font-size: 15px; }
@@ -266,6 +266,9 @@ code, kbd { font-family: var(--mono); font-size: .92em; }
 @media (max-width: 520px) {
   .steps li { grid-template-columns: 1fr; }
   .top-actions .btn { display: none; }
+  .top-in { gap: 12px; }
+  .top-actions { gap: 8px; }
+  .wordmark { font-size: 18px; }
 }
 @media print {
   .top, .theme-btn, .menu-btn, .copy { display: none !important; }

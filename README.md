@@ -30,12 +30,7 @@ Made for [HashCortX](https://hashcortx.com), open for yours.
 
 <br>
 
-<table>
-<tr>
-<td width="50%"><img src="docs/assets/preview-light.png" alt="The template in light mode: a headline with a marker highlight, two buttons, a dropdown pill and the dot background" width="100%"></td>
-<td width="50%"><img src="docs/assets/preview-dark.png" alt="The template in dark mode" width="100%"></td>
-</tr>
-</table>
+<img src="docs/assets/mockup-hero.png" alt="The template as a finished site on a laptop-sized screen in light and dark, and on a phone: a headline with a marker highlight, a dropdown pill, the dot background lighting up around the cursor" width="100%">
 
 ## Why this exists
 
@@ -44,6 +39,8 @@ Made for [HashCortX](https://hashcortx.com), open for yours.
 Most landing-page templates look like landing-page templates. This one is built on restraint instead: one typeface family, hairline dividers, near-monochrome, colour only where it means something, and two buttons, one filled and one outlined. It reads as written by a person because the design stays out of the way of the words.
 
 ## What you get
+
+<img src="docs/assets/mockup-features.png" alt="Four details of the template: dots that answer the cursor, a dropdown list, highlights and type, and a video that loads on request" width="100%">
 
 <table>
 <tr><td width="28%" valign="top"><b>One page, every section a product needs</b></td><td valign="top">Header, hero, a strip of figures, three features, a three-step walkthrough, install tabs with copy buttons, a FAQ and a closing call. Each is a plain block you can delete, reorder or repeat.</td></tr>
