@@ -40,6 +40,7 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+<canvas class="field" aria-hidden="true"></canvas>
 <a class="skip" href="#main">Skip to the content</a>
 
 <header class="top">
@@ -52,6 +53,15 @@
       <a href="#faq">FAQ</a>
     </nav>
     <div class="top-actions">
+      <details class="dd">
+        <summary class="dd-pill" aria-label="Resources">Resources</summary>
+        <div class="dd-menu" role="menu"><p class="dd-h">Resources</p>
+          <a role="menuitem" href="https://example.com/docs"><b>Documentation</b><span>A short line about what is in it</span></a>
+          <a role="menuitem" href="https://example.com/changelog"><b>Changelog</b><span>What changed in each version</span></a>
+          <a role="menuitem" href="https://example.com/source"><b>Source code</b><span>Read it, run it, change it</span></a>
+          <a role="menuitem" href="https://example.com/community"><b>Community</b><span>Questions and ideas</span></a>
+        </div>
+      </details>
       <button class="theme-btn" type="button" aria-label="Switch between light and dark"><span></span></button>
       <a class="btn btn-primary btn-sm" href="#install">Get it</a>
       <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
@@ -63,8 +73,8 @@
 
 <section class="hero" id="top">
   <div class="wrap">
-    <h1>Say the one thing your product does.</h1>
-    <p class="lede">Two sentences that a stranger can repeat to a friend. Who it is for, what it replaces, and the single reason it is better. No list of buzzwords.</p>
+    <h1>Say the one thing <span class="mk wipe">your product does.</span></h1>
+    <p class="lede">Two sentences that a stranger can repeat to a friend. Who it is for, what it replaces, and <span class="mk">the single reason it is better.</span> No list of buzzwords.</p>
     <div class="cta">
       <a class="btn btn-primary" href="#install">Download</a>
       <a class="btn btn-secondary" href="#how">See how it works</a>
@@ -90,7 +100,7 @@
 <section class="sec" id="features">
   <div class="wrap">
     <p class="label">Features</p>
-    <h2>Three reasons, each in plain words.</h2>
+    <h2>Three reasons, each <span class="hl">in plain words.</span></h2>
     <div class="cols reveal">
       <div><h3>The first reason</h3><p>One short paragraph. Say what the feature does for the person using it, not how it is built.</p></div>
       <div><h3>The second reason</h3><p>Prefer a concrete claim you can prove to a vague one. A number, a limit, a thing it refuses to do.</p></div>
@@ -102,7 +112,7 @@
 <section class="sec" id="how">
   <div class="wrap">
     <p class="label">How it works</p>
-    <h2>From first launch to done, in three steps.</h2>
+    <h2>From first launch to done, <span class="hl">in three steps.</span></h2>
     <ol class="steps reveal">
       <li><div><h3>Start</h3><p>What the person does first, in one sentence.</p></div></li>
       <li><div><h3>Do the work</h3><p>The middle step, where the product earns its place.</p></div></li>

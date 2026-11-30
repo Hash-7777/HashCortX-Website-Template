@@ -10,4 +10,11 @@
   }
   root.setAttribute("data-theme", theme);
   root.className += " js";
+
+  /* The typefaces load without holding up the first paint. Until they arrive the system fonts show.
+     To keep visitors' requests off a font service, self-host the files and point this at your own copy. */
+  var f = document.createElement("link");
+  f.rel = "stylesheet";
+  f.href = "https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap";
+  document.head.appendChild(f);
 })();

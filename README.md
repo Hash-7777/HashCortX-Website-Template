@@ -8,14 +8,14 @@
 
 ### A product website that looks designed, not generated.
 
-Static. No build step. No dependencies. Under 10 KB compressed.<br>
+Static. No build step. No packages. Under 15 KB compressed, fonts aside.<br>
 Made for [HashCortX](https://hashcortx.com), open for yours.
 
 <br>
 
 <a href="LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/MIT-2d333b?style=flat-square"></a>
 <img alt="No build step" src="https://img.shields.io/badge/build%20step-none-2d333b?style=flat-square">
-<img alt="Zero dependencies" src="https://img.shields.io/badge/dependencies-0-2d333b?style=flat-square">
+<img alt="Zero packages" src="https://img.shields.io/badge/packages-0-2d333b?style=flat-square">
 <img alt="Light and dark" src="https://img.shields.io/badge/theme-light%20%2B%20dark-2d333b?style=flat-square">
 <a href="https://hashcortx.com"><img alt="Made for HashCortX" src="https://img.shields.io/badge/made%20for-HashCortX-238636?style=flat-square"></a>
 
@@ -30,7 +30,7 @@ Made for [HashCortX](https://hashcortx.com), open for yours.
 
 <table>
 <tr>
-<td width="50%"><img src="docs/assets/preview-light.png" alt="The template in light mode: a serif headline, two buttons and a screenshot frame" width="100%"></td>
+<td width="50%"><img src="docs/assets/preview-light.png" alt="The template in light mode: a headline with a marker highlight, two buttons, a dropdown pill and the dot background" width="100%"></td>
 <td width="50%"><img src="docs/assets/preview-dark.png" alt="The template in dark mode" width="100%"></td>
 </tr>
 </table>
@@ -39,13 +39,18 @@ Made for [HashCortX](https://hashcortx.com), open for yours.
 
 [HashCortX](https://hashcortx.com) is a free, open-source desktop AI workspace that keeps your work on your own machine. Its website had to do one job well: say what the product is, prove it, and get out of the way. This is the skeleton of that kind of site, with every word of HashCortX taken out and placeholders put in.
 
-Most landing-page templates look like landing-page templates. This one is built on restraint instead: one serif for headlines, one sans for text, hairline dividers, near-monochrome, colour only on links, and two buttons, one filled and one outlined. It reads as written by a person because the design stays out of the way of the words.
+Most landing-page templates look like landing-page templates. This one is built on restraint instead: one typeface family, hairline dividers, near-monochrome, colour only where it means something, and two buttons, one filled and one outlined. It reads as written by a person because the design stays out of the way of the words.
 
 ## What you get
 
 <table>
 <tr><td width="28%" valign="top"><b>One page, every section a product needs</b></td><td valign="top">Header, hero, a strip of figures, three features, a three-step walkthrough, install tabs with copy buttons, a FAQ and a closing call. Each is a plain block you can delete, reorder or repeat.</td></tr>
 <tr><td width="28%" valign="top"><b>Light and dark, done properly</b></td><td valign="top">The theme is chosen before the first paint, so nothing flashes. The switch remembers the choice, and the new theme spreads in with the browser's own page transition where it exists.</td></tr>
+<tr><td width="28%" valign="top"><b>A dot background that moves</b></td><td valign="top">A faint dot grid sits behind the whole page. The dots lean away from the cursor, light up and draw thin lines to it, and ripple when you click empty space. At rest the browser draws them itself, so scrolling stays smooth, and nothing is drawn when nothing moves. It is off for anyone who asks for less motion.</td></tr>
+<tr><td width="28%" valign="top"><b>Highlights</b></td><td valign="top">A colour for the words that matter (<code>.hl</code>) and a marker behind a phrase (<code>.mk</code>), with a version that wipes in once for the headline (<code>.mk.wipe</code>).</td></tr>
+<tr><td width="28%" valign="top"><b>Type that loads without a wait</b></td><td valign="top">Geist and Geist Mono are requested after the first paint, so the page shows at once in the system fonts and swaps when they arrive. Self-hosting them is one line in <code>boot.js</code>.</td></tr>
+<tr><td width="28%" valign="top"><b>A dropdown list</b></td><td valign="top">A pill that opens a short list of links. It glides open, closes on a click elsewhere or Escape, scrolls inside itself if the list is long, and works with the keyboard.</td></tr>
+<tr><td width="28%" valign="top"><b>Quiet scroll bars</b></td><td valign="top">Slim, rounded, with no track, in a grey that follows light and dark, darker as you reach for them.</td></tr>
 <tr><td width="28%" valign="top"><b>Tokens, not magic numbers</b></td><td valign="top">Colour, type, radius and width live in one block at the top of <code>site/styles.css</code>. Change that block and the whole site follows.</td></tr>
 <tr><td width="28%" valign="top"><b>Found by search and by assistants</b></td><td valign="top">Title, description, canonical link, social card tags, structured data, a sitemap, <code>robots.txt</code> and an <code>llms.txt</code> written for AI assistants.</td></tr>
 <tr><td width="28%" valign="top"><b>Accessible by default</b></td><td valign="top">A skip link, visible focus, real buttons, tabs that work with the arrow keys, native FAQ disclosure, and motion that switches off for anyone who asks for less.</td></tr>
@@ -65,14 +70,54 @@ Edit `site/index.html`, then upload the contents of `site/` to any static host. 
 
 ## Use it with a coding agent
 
-The repository is arranged so that a coding agent can adapt it without guessing. [AGENTS.md](AGENTS.md) says what to replace, what to keep and what it must not do. Give your agent the product's facts and this:
+The repository is arranged so that a coding agent can adapt it without guessing. [AGENTS.md](AGENTS.md) says what to replace, what to keep and what it must not do, and `npm run check` tells the agent whether it got there. There are three ways to put the template in front of your agent. Pick the one that matches how it works.
+
+**1. Copy the template into your project, then point the agent at it.** This works with any agent that can read files.
+
+```bash
+git clone https://github.com/Hash-7777/HashCortX-Website-Template.git
+cp -R HashCortX-Website-Template/site  your-project/site
+cp HashCortX-Website-Template/AGENTS.md your-project/TEMPLATE-GUIDE.md
+```
+
+Then tell the agent to read `TEMPLATE-GUIDE.md` and work in `site/`.
+
+**2. Point it at this repository.** If your agent can open web pages or clone repositories, give it the address and the job:
 
 ```text
-Read AGENTS.md in this repository. Make a website for my product from the template in site/.
+Read https://github.com/Hash-7777/HashCortX-Website-Template, starting with AGENTS.md.
+Clone it, then build my product's website from the template in site/.
+```
+
+**3. Make it a standing instruction.** If your agent reads an instruction file from the root of a project, put this in that file once, and every new session starts from the template:
+
+```text
+For any website for this project, start from the template in site/ and follow TEMPLATE-GUIDE.md.
+Never use another project's name or logo. Run npm run check before you say it is done.
+```
+
+### What to give it
+
+An agent writes a better site when it is given facts, not adjectives. Give it:
+
+- the product's name, one sentence about what it does, and who it is for;
+- the real numbers it may use, and the things it must not claim;
+- the links: download, source, changelog, security;
+- your own colours and typeface if you have them, or leave both to the agent;
+- a screenshot, or tell it to leave the screenshot frame empty.
+
+### The prompt
+
+```text
+Read AGENTS.md. Make a website for my product from the template in site/.
 My product: <name, one sentence, who it is for, what is true about it, links>.
 Choose your own palette, typefaces, headline and section order so the result is not a copy of the template.
-Run npm run check when you are done.
+Keep the copyright line in every file you keep. Run npm run check when you are done and report what you could not verify.
 ```
+
+### How to know it worked
+
+Run `npm run dev` and look at the site in light and dark, at desktop and phone width. Run `npm run check`: it must print `0 failed`. The check fails if a file lost its copyright line, if the name of the project this template was made for is on the page, if an emoji slipped in, or if the page links to a file that does not exist.
 
 ## What is inside
 

@@ -20,6 +20,10 @@ Everything a visitor can read or see. Every word in `site/index.html` is a place
 | `.figures` | Real numbers the person can stand behind. Delete the strip if there are none. |
 | Features, steps, install tabs, FAQ | The person's real content. Add, remove or reorder blocks. |
 | `site/assets/screenshot-placeholder.svg` | A real screenshot, or remove the block. Keep `width` and `height` on the image. |
+| Dot background (`--field-ink`, `--field-hot`, `--field-a` in `styles.css`) | Match the new palette: the dots take their colour from these tokens. Keep the effect subtle, or delete the `<canvas class="field">` element and the background block in `main.js` if the product does not want it. |
+| Highlights (`.hl`, `.mk`, `.mk.wipe`) | Use them on the words that matter, at most one or two per section. Change `--hl` and `--mark` to suit the palette. |
+| Fonts (`boot.js`, `--sans` and `--mono`) | Keep the pairing or choose your own. To keep visitors off a font service, self-host the font files and point `boot.js` at them. |
+| Dropdown (`.dd` in the header) | Fill it with real links, or delete it. |
 | `favicon.svg`, wordmark | The product's own mark, drawn for it. Never reuse a mark you did not draw. |
 | `robots.txt`, `sitemap.xml`, `llms.txt`, canonical link | The real domain. |
 
@@ -28,7 +32,7 @@ Everything a visitor can read or see. Every word in `site/index.html` is a place
 Make real choices of your own in each of these, not small tweaks:
 
 1. **Palette.** Replace every colour token in `:root` and in the dark block at the top of `site/styles.css`.
-2. **Type.** Choose different typefaces for headlines and text, or a different pairing from the system fonts.
+2. **Type.** Choose different typefaces for headlines and text, or a different pairing.
 3. **Headline and copy.** Write them fresh, in the product's own voice.
 4. **Section order and count.** Keep what the product needs. A site with five sections in a new order is better than seven in this order.
 5. **Wordmark and mark.**

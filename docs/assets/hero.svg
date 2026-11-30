@@ -3,9 +3,9 @@
   <rect x="0" y="0" width="1200" height="360" rx="16" fill="#0f0f0d"/>
   <rect x="0.5" y="0.5" width="1199" height="359" rx="15.5" fill="none" stroke="#2a2a25"/>
 
-  <g font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" fill="#f1efe8">
-    <text x="72" y="150" font-size="60" font-weight="600" letter-spacing="-1.5">HashCortX</text>
-    <text x="72" y="216" font-size="60" font-weight="600" letter-spacing="-1.5">Website Template</text>
+  <g font-family="'Geist',system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" fill="#f1efe8">
+    <text x="72" y="150" font-size="60" font-weight="600" letter-spacing="-2">HashCortX</text>
+    <text x="72" y="216" font-size="60" font-weight="600" letter-spacing="-2">Website Template</text>
   </g>
   <text x="72" y="262" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="21" fill="#a8a69c">A clean product website you can adapt in an afternoon.</text>
 
