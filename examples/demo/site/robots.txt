@@ -1,0 +1,5 @@
+# Site template by Seif Hashish. Copyright (c) 2026 Seif Hashish. MIT License, see LICENSE.
+User-agent: *
+Allow: /
+
+Sitemap: https://demo.example.com/sitemap.xml

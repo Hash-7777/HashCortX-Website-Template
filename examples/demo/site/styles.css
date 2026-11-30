@@ -1,0 +1,270 @@
+/*! Site template by Seif Hashish. Copyright (c) 2026 Seif Hashish. MIT License, see LICENSE. */
+
+/* ------------------------------------------------------------------
+   1. Tokens. Change these first: colour, type and shape all come from here.
+   ------------------------------------------------------------------ */
+:root {
+  --bg: #f5f8f6;
+  --panel: #fcfefd;
+  --text: #10201c;
+  --dim: #2f423d;
+  --muted: #5f716b;
+  --line: #dbe4df;
+  --line-2: #c3d0ca;
+  --accent: #0b6b5c;
+  --accent-soft: rgba(11, 107, 92, .09);
+
+  /* highlights: --hl colours the words that matter; --mark is a marker drawn behind a phrase */
+  --hl: #0b6b5c;
+  --mark: #ffe9a8;
+  --mark-ink: #10201c;
+
+  /* the dot background: ink and glow as "r,g,b", and the resting dots' strength */
+  --field-ink: 16,32,28;
+  --field-hot: 11,107,92;
+  --field-a: .22;
+
+  --sans: "Geist", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --radius: 10px;
+  --wrap: 1120px;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
+:root[data-theme="dark"] {
+  --bg: #0c1412;
+  --panel: #111b18;
+  --text: #eaf2ee;
+  --dim: #c5d3cd;
+  --muted: #86998f;
+  --line: #1c2a26;
+  --line-2: #2a3b36;
+  --accent: #6fd6c0;
+  --accent-soft: rgba(111, 214, 192, .10);
+  --hl: #6fd6c0;
+  --mark: #ffd75e;
+  --field-ink: 234,242,238;
+  --field-hot: 111,214,192;
+  --field-a: .26;
+}
+
+/* ------------------------------------------------------------------
+   2. Base
+   ------------------------------------------------------------------ */
+*, *::before, *::after { box-sizing: border-box; }
+html { position: relative; background: var(--bg); scroll-behavior: smooth; scroll-padding-top: 84px; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: transparent; color: var(--text);
+  font: 400 17px/1.6 var(--sans); -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+img, svg { max-width: 100%; display: block; }
+.wrap { width: min(var(--wrap), calc(100% - 48px)); margin: 0 auto; }
+.skip { position: absolute; left: -999px; top: 10px; background: var(--text); color: var(--bg); padding: 10px 14px; border-radius: 8px; z-index: 200; }
+.skip:focus { left: 16px; }
+
+/* ------------------------------------------------------------------
+   3. Type
+   ------------------------------------------------------------------ */
+h1, h2, h3 { font-family: var(--sans); font-weight: 600; letter-spacing: -.025em; margin: 0; }
+h1 { font-size: clamp(44px, 7vw, 84px); line-height: 1.08; letter-spacing: -.045em; max-width: 14ch; }
+h2 { font-size: clamp(30px, 4vw, 46px); line-height: 1.1; max-width: 20ch; }
+h3 { font-size: 21px; line-height: 1.25; }
+.lede { font-size: clamp(18px, 1.6vw, 21px); color: var(--dim); max-width: 38em; margin: 22px 0 0; line-height: 1.55; }
+.label { font-size: 14px; font-weight: 500; color: var(--muted); }
+code, kbd { font-family: var(--mono); font-size: .92em; }
+
+/* ------------------------------------------------------------------
+   4. Buttons: one filled, one outlined. Hover is a small background change.
+   ------------------------------------------------------------------ */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: 46px; padding: 0 22px; border-radius: 999px; font: 500 15.5px/1 var(--sans);
+  border: 1px solid transparent; cursor: pointer; transition: background-color .2s var(--ease), border-color .2s var(--ease);
+}
+.btn:hover { text-decoration: none; }
+.btn-primary { background: var(--text); color: var(--bg); }
+.btn-primary:hover { background: var(--dim); }
+.btn-secondary { background: transparent; color: var(--text); border-color: var(--line-2); }
+.btn-secondary:hover { border-color: var(--text); }
+.btn-sm { height: 36px; padding: 0 16px; font-size: 14px; }
+
+/* ------------------------------------------------------------------
+   5. Header
+   ------------------------------------------------------------------ */
+.top { position: sticky; top: 0; z-index: 100; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.top-in { display: flex; align-items: center; gap: 28px; height: 68px; }
+.wordmark { font: 600 20px/1 var(--sans); color: var(--text); letter-spacing: -.02em; }
+.wordmark:hover { text-decoration: none; }
+.nav { display: flex; gap: 24px; margin-left: 8px; }
+.nav a { color: var(--muted); font-size: 15px; }
+.nav a:hover { color: var(--text); text-decoration: none; }
+.top-actions { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+.theme-btn, .menu-btn { width: 38px; height: 36px; border: 1px solid var(--line-2); border-radius: 8px; background: none; color: var(--text); cursor: pointer; display: grid; place-items: center; padding: 0; }
+.theme-btn span { width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid currentColor; background: linear-gradient(90deg, currentColor 50%, transparent 50%); }
+.menu-btn { display: none; }
+.menu-btn span { display: block; width: 16px; height: 1.5px; background: currentColor; margin: 2.5px 0; }
+
+/* ------------------------------------------------------------------
+   6. Sections
+   ------------------------------------------------------------------ */
+.sec { padding: 112px 0; border-top: 1px solid var(--line); }
+.hero { padding: 104px 0 88px; border-top: 0; }
+.hero .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+.hero .meta { margin: 18px 0 0; font-size: 14px; color: var(--muted); }
+.shot { margin-top: 72px; border: 1px solid var(--line-2); border-radius: 14px; overflow: hidden; background: var(--panel); }
+.shot img { width: 100%; height: auto; }
+
+.figures { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--line); }
+.figures > div { padding: 40px 24px 40px 0; }
+.figures .n { display: block; font: 600 clamp(34px, 4vw, 52px)/1 var(--sans); letter-spacing: -.03em; }
+.figures .l { display: block; margin-top: 10px; font-size: 14.5px; color: var(--muted); max-width: 20ch; }
+
+.cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px 40px; margin-top: 56px; }
+.cols p { margin: 10px 0 0; color: var(--dim); font-size: 16px; }
+
+.steps { counter-reset: s; list-style: none; padding: 0; margin: 56px 0 0; display: grid; gap: 0; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 72px 1fr; gap: 8px; padding: 28px 0; border-top: 1px solid var(--line); }
+.steps li::before { content: counter(s, decimal-leading-zero); font: 500 15px/1.9 var(--mono); color: var(--muted); }
+.steps h3 { margin-bottom: 6px; }
+.steps p { margin: 0; color: var(--dim); max-width: 44em; }
+
+/* Tabs + code */
+.tabs { display: flex; gap: 4px; margin-top: 48px; border-bottom: 1px solid var(--line); }
+.tab { background: none; border: 0; padding: 12px 16px; font: 500 15px/1 var(--sans); color: var(--muted); cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.tab[aria-selected="true"] { color: var(--text); border-bottom-color: var(--text); }
+.panel-box { padding-top: 28px; }
+.panel-box[hidden] { display: none; }
+.cmd { display: flex; align-items: center; gap: 12px; padding: 14px 16px; margin: 0 0 12px; border: 1px solid var(--line-2); border-radius: var(--radius); background: var(--panel); }
+.cmd code { flex: 1; min-width: 0; overflow-x: auto; white-space: pre; scrollbar-width: thin; }
+.cmd code::before { content: attr(data-p) " "; color: var(--muted); }
+.copy { flex: none; height: 30px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--line-2); background: none; color: var(--text); font: 500 13px/1 var(--sans); cursor: pointer; }
+.copy:hover { border-color: var(--text); }
+.copy.done { color: var(--accent); border-color: var(--accent); }
+
+/* FAQ */
+.faq { margin-top: 48px; border-bottom: 1px solid var(--line); }
+.faq details { border-top: 1px solid var(--line); }
+.faq summary { list-style: none; cursor: pointer; padding: 22px 36px 22px 0; font: 500 19px/1.4 var(--sans); position: relative; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; position: absolute; right: 4px; top: 50%; transform: translateY(-50%); font: 300 26px/1 var(--sans); color: var(--muted); }
+.faq details[open] summary::after { content: "\2212"; }
+.faq details p { margin: 0 0 24px; color: var(--dim); max-width: 44em; }
+
+/* Closing call and footer */
+.closing { text-align: left; }
+.closing .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.foot { border-top: 1px solid var(--line); padding: 40px 0 56px; color: var(--muted); font-size: 14.5px; }
+.foot-in { display: flex; flex-wrap: wrap; gap: 16px 32px; justify-content: space-between; }
+.foot a { color: var(--muted); }
+.foot a:hover { color: var(--text); }
+.foot-links { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+
+/* ------------------------------------------------------------------
+   6b. Highlights: a colour for key words, and a marker behind a phrase.
+   <span class="hl">key words</span>  <span class="mk">marked</span>  <span class="mk wipe">wipes in once</span>
+   ------------------------------------------------------------------ */
+.hl { color: var(--hl); }
+.mk { color: var(--mark-ink); background: var(--mark); border-radius: .14em; padding: 0 .14em; margin: 0 -.04em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.mk.wipe { background: linear-gradient(var(--mark), var(--mark)) no-repeat 0 50% / 100% 100%; padding: 0 .12em; }
+.js .mk.wipe { animation: wipe .9s var(--ease) .5s both; }
+@keyframes wipe { from { background-size: 0% 100%; } to { background-size: 100% 100%; } }
+
+/* ------------------------------------------------------------------
+   6c. Dot background. The resting dots are a tiled picture that scrolls with the page, drawn
+   by the browser, so scrolling never stutters. A canvas paints only what moves: the opening
+   wave, the dots around the cursor, and click ripples. Colours come from the tokens above.
+   ------------------------------------------------------------------ */
+.field { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: -1; pointer-events: none; display: block; will-change: transform; }
+.field-bg { position: absolute; inset: 0; z-index: -2; pointer-events: none; opacity: 0; background-repeat: repeat; background-position: 0 0; }
+.field-bg.on { opacity: 1; }
+@media print { .field, .field-bg { display: none; } }
+
+/* ------------------------------------------------------------------
+   6d. Dropdown list: a pill that opens a short list of links.
+   ------------------------------------------------------------------ */
+.dd { position: relative; }
+.dd-pill { list-style: none; display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 12px 0 16px; border: 1px solid var(--line-2); border-radius: 999px; background: var(--panel); color: var(--text); font: 500 14px/1 var(--sans); cursor: pointer; white-space: nowrap; -webkit-user-select: none; user-select: none; transition: border-color .2s var(--ease); }
+.dd-pill::-webkit-details-marker { display: none; }
+.dd-pill:hover { border-color: var(--text); }
+.dd-pill::after { content: ""; width: 6px; height: 6px; border-right: 1.6px solid currentColor; border-bottom: 1.6px solid currentColor; transform: rotate(45deg) translateY(-2px); transition: transform .2s var(--ease); }
+.dd[open] .dd-pill::after { transform: rotate(225deg) translateY(-2px); }
+.dd-menu { position: absolute; right: 0; top: calc(100% + 10px); width: min(340px, calc(100vw - 32px)); max-height: min(72vh, 480px); overflow-y: auto; overscroll-behavior: contain; padding: 8px; border: 1px solid var(--line-2); border-radius: 16px; background: var(--panel); box-shadow: 0 24px 60px -12px rgba(0, 0, 0, .22); z-index: 120; animation: dd-in .18s var(--ease); }
+@keyframes dd-in { from { opacity: 0; transform: translateY(-6px) scale(.985); } to { opacity: 1; transform: none; } }
+.dd-h { margin: 0; padding: 8px 10px 6px; font-size: 12.5px; font-weight: 500; color: var(--muted); }
+.dd-menu a { position: relative; display: flex; flex-direction: column; gap: 3px; padding: 11px 34px 11px 12px; border-radius: 9px; color: var(--text); font-size: 14px; line-height: 1.35; transition: background-color .15s; }
+.dd-menu a:hover, .dd-menu a:focus-visible { background: var(--accent-soft); text-decoration: none; outline: none; }
+.dd-menu a b { font-weight: 500; }
+.dd-menu a span { font-size: 12.5px; color: var(--muted); }
+.dd-menu a::after { content: ""; position: absolute; right: 14px; top: 50%; width: 7px; height: 7px; border-top: 1.5px solid var(--muted); border-right: 1.5px solid var(--muted); transform: translate(-4px, -50%) rotate(45deg); opacity: 0; transition: opacity .15s, transform .2s var(--ease); }
+.dd-menu a:hover::after, .dd-menu a:focus-visible::after { opacity: 1; transform: translate(0, -50%) rotate(45deg); }
+
+/* ------------------------------------------------------------------
+   6e. Scroll bars: slim, rounded, quiet until you reach for them.
+   ------------------------------------------------------------------ */
+:root { --sb: rgba(20, 19, 15, .22); --sb-hot: rgba(20, 19, 15, .45); }
+:root[data-theme="dark"] { --sb: rgba(241, 239, 232, .20); --sb-hot: rgba(241, 239, 232, .42); }
+* { scrollbar-width: thin; scrollbar-color: var(--sb) transparent; }
+::-webkit-scrollbar { width: 12px; height: 12px; background: transparent; }
+::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--sb); border-radius: 999px; border: 3px solid transparent; background-clip: content-box; min-height: 48px; }
+::-webkit-scrollbar-thumb:hover { background: var(--sb-hot); background-clip: content-box; }
+::-webkit-scrollbar-thumb:active { background: var(--accent); background-clip: content-box; }
+
+/* ------------------------------------------------------------------
+   6f. Announcement banner and videos
+   ------------------------------------------------------------------ */
+.banner { background: var(--text); color: var(--bg); font-size: 14.5px; }
+.banner[hidden] { display: none; }
+.banner-in { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 40px; padding-top: 8px; padding-bottom: 8px; text-align: center; }
+.banner a { color: var(--bg); text-decoration: underline; text-underline-offset: 3px; font-weight: 500; }
+
+.films { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px 32px; margin-top: 48px; }
+.film-item h3 { margin-top: 18px; }
+.film-item p { margin: 8px 0 0; color: var(--dim); font-size: 16px; }
+.film { position: relative; display: block; aspect-ratio: 16 / 9; border: 1px solid var(--line-2); border-radius: 14px; overflow: hidden; background: #14130f; }
+.film:hover { text-decoration: none; border-color: var(--text); }
+.film-poster { width: 100%; height: 100%; object-fit: cover; }
+.film-play { position: absolute; left: 50%; top: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; background: rgba(251, 250, 247, .94); transition: transform .2s var(--ease); }
+.film-play::before { content: ""; position: absolute; left: 26px; top: 21px; border-left: 17px solid #14130f; border-top: 11px solid transparent; border-bottom: 11px solid transparent; }
+.film:hover .film-play { transform: scale(1.06); }
+.film-len { position: absolute; right: 10px; bottom: 10px; padding: 5px 7px; border-radius: 5px; background: rgba(0, 0, 0, .72); color: #fff; font: 500 13px/1 var(--mono); font-variant-numeric: tabular-nums; }
+.film iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.film.is-note { display: grid; place-items: center; padding: 24px; text-align: center; color: #d9d7cd; font-size: 15px; }
+@media (prefers-reduced-motion: reduce) { .film-play { transition: none; } }
+
+/* ------------------------------------------------------------------
+   7. Motion: a short rise as sections enter. Off when the visitor asks for less motion.
+   ------------------------------------------------------------------ */
+.js .reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s var(--ease), transform .6s var(--ease); }
+.js .reveal.in { opacity: 1; transform: none; }
+.theming::view-transition-old(root), .theming::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+  .dd-menu { animation: none; }
+  .js .mk.wipe { animation: none; }
+}
+
+/* ------------------------------------------------------------------
+   8. Small screens
+   ------------------------------------------------------------------ */
+@media (max-width: 900px) {
+  .nav { display: none; position: absolute; left: 0; right: 0; top: 68px; flex-direction: column; gap: 0; margin: 0; padding: 8px 24px 20px; background: var(--bg); border-bottom: 1px solid var(--line); }
+  .nav.open { display: flex; }
+  .nav a { padding: 14px 0; border-top: 1px solid var(--line); font-size: 17px; }
+  .menu-btn { display: block; }
+  .figures { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cols { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .sec { padding: 80px 0; }
+  .hero { padding: 64px 0 56px; }
+}
+@media (max-width: 520px) {
+  .steps li { grid-template-columns: 1fr; }
+  .top-actions .btn { display: none; }
+}
+@media print {
+  .top, .theme-btn, .menu-btn, .copy { display: none !important; }
+}

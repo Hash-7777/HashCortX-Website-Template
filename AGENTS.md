@@ -8,6 +8,10 @@ You are making a product website from the structure in `site/`. Read this whole 
 
 Produce a site for the person's own product that is **recognisably built on this structure and plainly not a copy of it**. Nobody should be able to mistake the result for the template's demo, or for the project the template was made for.
 
+## How the settings work
+
+The settings are in `site.config.json`. Change them there, never by hand in the generated places, then run `npm run apply`: it writes the title, description, canonical link, social tags, structured data, banner, names, links and video tiles into `site/index.html`, and rewrites `sitemap.xml`, `robots.txt` and `site.webmanifest`. `npm run check` fails if the site is out of step with the settings. The full guide to favicons, the social banner, videos, links and search is in `docs/GUIDE.md`; read it before you finish.
+
 ## What to replace
 
 Everything a visitor can read or see. Every word in `site/index.html` is a placeholder.
@@ -24,7 +28,9 @@ Everything a visitor can read or see. Every word in `site/index.html` is a place
 | Highlights (`.hl`, `.mk`, `.mk.wipe`) | Use them on the words that matter, at most one or two per section. Change `--hl` and `--mark` to suit the palette. |
 | Fonts (`boot.js`, `--sans` and `--mono`) | Keep the pairing or choose your own. To keep visitors off a font service, self-host the font files and point `boot.js` at them. |
 | Dropdown (`.dd` in the header) | Fill it with real links, or delete it. |
-| `favicon.svg`, wordmark | The product's own mark, drawn for it. Never reuse a mark you did not draw. |
+| `favicon.svg`, every `favicon-*.png`, `favicon.ico`, `apple-touch-icon.png` | The product's own mark, drawn for it, exported at every size listed in `docs/GUIDE.md`. Never reuse a mark you did not draw. |
+| `site/assets/social-card.png` | Render `social/social-card-source.html` at 1200 x 630 with the product's words and colours. |
+| Video posters and ids | A real 1280 x 720 poster per video, and the real video id, in `site.config.json`. Remove the section if there is no video. |
 | `robots.txt`, `sitemap.xml`, `llms.txt`, canonical link | The real domain. |
 
 ## What to change so it is not the template

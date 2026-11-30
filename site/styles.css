@@ -22,7 +22,7 @@
   /* the dot background: ink and glow as "r,g,b", and the resting dots' strength */
   --field-ink: 20,19,15;
   --field-hot: 31,63,209;
-  --field-a: .11;
+  --field-a: .22;
 
   --sans: "Geist", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
@@ -45,7 +45,7 @@
   --mark: #d4ff3a;
   --field-ink: 241,239,232;
   --field-hot: 147,166,255;
-  --field-a: .13;
+  --field-a: .26;
 }
 
 /* ------------------------------------------------------------------
@@ -168,10 +168,9 @@ code, kbd { font-family: var(--mono); font-size: .92em; }
    ------------------------------------------------------------------ */
 .hl { color: var(--hl); }
 .mk { color: var(--mark-ink); background: var(--mark); border-radius: .14em; padding: 0 .14em; margin: 0 -.04em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
-.mk.wipe { position: relative; background: none; padding: 0 .12em; }
-.mk.wipe::before { content: ""; position: absolute; inset: .1em 0 .04em; background: var(--mark); border-radius: .1em; z-index: -1; transform-origin: left; }
-.js .mk.wipe::before { animation: wipe .9s var(--ease) .5s both; }
-@keyframes wipe { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.mk.wipe { background: linear-gradient(var(--mark), var(--mark)) no-repeat 0 50% / 100% 100%; padding: 0 .12em; }
+.js .mk.wipe { animation: wipe .9s var(--ease) .5s both; }
+@keyframes wipe { from { background-size: 0% 100%; } to { background-size: 100% 100%; } }
 
 /* ------------------------------------------------------------------
    6c. Dot background. The resting dots are a tiled picture that scrolls with the page, drawn
@@ -215,6 +214,28 @@ code, kbd { font-family: var(--mono); font-size: .92em; }
 ::-webkit-scrollbar-thumb:active { background: var(--accent); background-clip: content-box; }
 
 /* ------------------------------------------------------------------
+   6f. Announcement banner and videos
+   ------------------------------------------------------------------ */
+.banner { background: var(--text); color: var(--bg); font-size: 14.5px; }
+.banner[hidden] { display: none; }
+.banner-in { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 40px; padding-top: 8px; padding-bottom: 8px; text-align: center; }
+.banner a { color: var(--bg); text-decoration: underline; text-underline-offset: 3px; font-weight: 500; }
+
+.films { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px 32px; margin-top: 48px; }
+.film-item h3 { margin-top: 18px; }
+.film-item p { margin: 8px 0 0; color: var(--dim); font-size: 16px; }
+.film { position: relative; display: block; aspect-ratio: 16 / 9; border: 1px solid var(--line-2); border-radius: 14px; overflow: hidden; background: #14130f; }
+.film:hover { text-decoration: none; border-color: var(--text); }
+.film-poster { width: 100%; height: 100%; object-fit: cover; }
+.film-play { position: absolute; left: 50%; top: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; background: rgba(251, 250, 247, .94); transition: transform .2s var(--ease); }
+.film-play::before { content: ""; position: absolute; left: 26px; top: 21px; border-left: 17px solid #14130f; border-top: 11px solid transparent; border-bottom: 11px solid transparent; }
+.film:hover .film-play { transform: scale(1.06); }
+.film-len { position: absolute; right: 10px; bottom: 10px; padding: 5px 7px; border-radius: 5px; background: rgba(0, 0, 0, .72); color: #fff; font: 500 13px/1 var(--mono); font-variant-numeric: tabular-nums; }
+.film iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.film.is-note { display: grid; place-items: center; padding: 24px; text-align: center; color: #d9d7cd; font-size: 15px; }
+@media (prefers-reduced-motion: reduce) { .film-play { transition: none; } }
+
+/* ------------------------------------------------------------------
    7. Motion: a short rise as sections enter. Off when the visitor asks for less motion.
    ------------------------------------------------------------------ */
 .js .reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s var(--ease), transform .6s var(--ease); }
@@ -224,7 +245,7 @@ code, kbd { font-family: var(--mono); font-size: .92em; }
   html { scroll-behavior: auto; }
   .js .reveal { opacity: 1; transform: none; transition: none; }
   .dd-menu { animation: none; }
-  .js .mk.wipe::before { animation: none; }
+  .js .mk.wipe { animation: none; }
 }
 
 /* ------------------------------------------------------------------

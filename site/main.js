@@ -73,6 +73,29 @@
     });
   });
 
+  /* Videos load only when asked: the poster is a plain image until it is clicked, so a visitor's
+     request reaches the video service only if they press play. */
+  Array.prototype.forEach.call(doc.querySelectorAll(".film[data-yt]"), function (a) {
+    a.addEventListener("click", function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
+      e.preventDefault();
+      var id = a.getAttribute("data-yt");
+      if (id === "YOUR_VIDEO_ID") {
+        a.classList.add("is-note");
+        a.innerHTML = "Set the video id in site.config.json, then run npm run apply.";
+        return;
+      }
+      var f = doc.createElement("iframe");
+      f.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(id) + "?autoplay=1&rel=0&playsinline=1";
+      f.title = a.getAttribute("data-title") || "Video";
+      f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      f.setAttribute("allowfullscreen", "");
+      a.innerHTML = "";
+      a.appendChild(f);
+      a.removeAttribute("href");
+    });
+  });
+
   /* Dropdown list: closes on a click elsewhere or Escape, and a quick second click never selects the page behind it. */
   Array.prototype.forEach.call(doc.querySelectorAll(".dd"), function (dd) {
     var sum = dd.querySelector("summary");

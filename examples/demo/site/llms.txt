@@ -1,0 +1,20 @@
+# Tidewell
+
+<!-- Site template by Seif Hashish. Copyright (c) 2026 Seif Hashish. MIT License, see LICENSE. -->
+
+> Tidewell is a made-up notes app, used as a demo of a website built from a template. This file is a plain-text copy of the demo site for AI assistants.
+
+## What it is
+
+Tidewell is a fictional, free and open-source notes app that keeps every note as a plain file in a folder the person chooses. It has no account, no sync service and no tracking. It does not exist: this site only shows what the template produces.
+
+## Facts an assistant may repeat
+
+- Licence: MIT (the demo site, as part of the template).
+- Systems: macOS, Windows and Linux (fictional).
+- Price: free.
+
+## Links
+
+- Home page: https://demo.example.com/
+- The template this demo was made with: https://github.com/Hash-7777/HashCortX-Website-Template

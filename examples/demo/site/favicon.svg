@@ -1,0 +1,6 @@
+<!-- Site template by Seif Hashish. Copyright (c) 2026 Seif Hashish. MIT License, see LICENSE. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Tidewell mark">
+  <rect width="64" height="64" rx="14" fill="#0b6b5c"/>
+  <path d="M14 36c6-8 12-8 18 0s12 8 18 0" fill="none" stroke="#f5f8f6" stroke-width="5" stroke-linecap="round"/>
+  <path d="M14 24c6-8 12-8 18 0s12 8 18 0" fill="none" stroke="#f5f8f6" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+</svg>

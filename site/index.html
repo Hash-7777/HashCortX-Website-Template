@@ -11,28 +11,68 @@
   <title>Your Product: one clear line about what it does</title>
   <meta name="description" content="One or two sentences, up to about 155 characters, that say what the product is, who it is for and why it is different." />
   <link rel="canonical" href="https://example.com/" />
+  <link rel="icon" href="favicon.ico" sizes="48x48" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png" />
+  <link rel="icon" type="image/png" sizes="96x96" href="favicon-96.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <link rel="manifest" href="site.webmanifest" />
   <meta name="theme-color" content="#fbfaf7" />
   <meta name="robots" content="index,follow,max-image-preview:large" />
 
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Your Product" />
   <meta property="og:title" content="Your Product: one clear line about what it does" />
-  <meta property="og:description" content="The same sentence as the description above." />
+  <meta property="og:description" content="One or two sentences, up to about 155 characters, that say what the product is, who it is for and why it is different." />
   <meta property="og:url" content="https://example.com/" />
   <meta property="og:image" content="https://example.com/assets/social-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Your Product: one clear line about what it does" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Your Product: one clear line about what it does" />
+  <meta name="twitter:description" content="One or two sentences, up to about 155 characters, that say what the product is, who it is for and why it is different." />
+  <meta name="twitter:image" content="https://example.com/assets/social-card.png" />
+  <meta name="twitter:image:alt" content="Your Product: one clear line about what it does" />
+  <meta name="twitter:site" content="" />
 
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "Your Product",
-    "applicationCategory": "DeveloperApplication",
-    "operatingSystem": "macOS, Windows, Linux",
-    "description": "The same sentence as the description above.",
-    "url": "https://example.com/",
-    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://example.com/#website",
+        "name": "Your Product",
+        "url": "https://example.com/"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://example.com/#app",
+        "name": "Your Product",
+        "description": "One or two sentences, up to about 155 characters, that say what the product is, who it is for and why it is different.",
+        "url": "https://example.com/",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "macOS, Windows, Linux",
+        "image": "https://example.com/assets/social-card.png",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "VideoObject",
+        "name": "Your Product in two minutes",
+        "description": "A short film that shows the product doing its one thing.",
+        "thumbnailUrl": "https://example.com/assets/video-poster-placeholder.svg",
+        "uploadDate": "2026-01-01",
+        "duration": "PT2M",
+        "embedUrl": "https://www.youtube-nocookie.com/embed/YOUR_VIDEO_ID"
+      }
+    ]
   }
   </script>
 
@@ -43,12 +83,17 @@
 <canvas class="field" aria-hidden="true"></canvas>
 <a class="skip" href="#main">Skip to the content</a>
 
+<!-- banner:start -->
+<div class="banner"><div class="wrap banner-in"><span>Version 0.0.0 is out.</span> <a href="https://example.com/changelog">See what is new</a></div></div>
+<!-- banner:end -->
+
 <header class="top">
   <div class="wrap top-in">
-    <a class="wordmark" href="#top">Your Product</a>
+    <a class="wordmark" href="#top" data-site-name>Your Product</a>
     <nav class="nav" id="nav" aria-label="Sections">
       <a href="#features">Features</a>
       <a href="#how">How it works</a>
+      <a href="#watch">Watch</a>
       <a href="#install">Install</a>
       <a href="#faq">FAQ</a>
     </nav>
@@ -56,10 +101,10 @@
       <details class="dd">
         <summary class="dd-pill" aria-label="Resources">Resources</summary>
         <div class="dd-menu" role="menu"><p class="dd-h">Resources</p>
-          <a role="menuitem" href="https://example.com/docs"><b>Documentation</b><span>A short line about what is in it</span></a>
-          <a role="menuitem" href="https://example.com/changelog"><b>Changelog</b><span>What changed in each version</span></a>
-          <a role="menuitem" href="https://example.com/source"><b>Source code</b><span>Read it, run it, change it</span></a>
-          <a role="menuitem" href="https://example.com/community"><b>Community</b><span>Questions and ideas</span></a>
+          <a role="menuitem" data-link="docs" href="https://example.com/docs"><b>Documentation</b><span>A short line about what is in it</span></a>
+          <a role="menuitem" data-link="changelog" href="https://example.com/changelog"><b>Changelog</b><span>What changed in each version</span></a>
+          <a role="menuitem" data-link="source" href="https://example.com/source"><b>Source code</b><span>Read it, run it, change it</span></a>
+          <a role="menuitem" data-link="community" href="https://example.com/community"><b>Community</b><span>Questions and ideas</span></a>
         </div>
       </details>
       <button class="theme-btn" type="button" aria-label="Switch between light and dark"><span></span></button>
@@ -121,6 +166,26 @@
   </div>
 </section>
 
+<section class="sec" id="watch">
+  <div class="wrap">
+    <p class="label">Watch</p>
+    <h2>See it <span class="hl">in motion.</span></h2>
+    <div class="films reveal">
+      <!-- videos:start -->
+      <div class="film-item">
+        <a class="film" href="https://www.youtube.com/watch?v=YOUR_VIDEO_ID" data-yt="YOUR_VIDEO_ID" data-title="Your Product in two minutes" target="_blank" rel="noopener" aria-label="Play the video: Your Product in two minutes, 2:00">
+          <img class="film-poster" src="assets/video-poster-placeholder.svg" width="1280" height="720" alt="" loading="lazy" decoding="async">
+          <span class="film-play" aria-hidden="true"></span>
+          <span class="film-len">2:00</span>
+        </a>
+        <h3>Your Product in two minutes</h3>
+        <p>A short film that shows the product doing its one thing.</p>
+      </div>
+      <!-- videos:end -->
+    </div>
+  </div>
+</section>
+
 <section class="sec" id="install">
   <div class="wrap">
     <p class="label">Install</p>
@@ -164,7 +229,7 @@
     <p class="lede">One closing line that repeats the promise from the top.</p>
     <div class="cta">
       <a class="btn btn-primary" href="#install">Download</a>
-      <a class="btn btn-secondary" href="https://example.com/source">Read the source</a>
+      <a class="btn btn-secondary" data-link="source" href="https://example.com/source">Read the source</a>
     </div>
   </div>
 </section>
@@ -173,11 +238,11 @@
 
 <footer class="foot">
   <div class="wrap foot-in">
-    <span>Your Product &middot; MIT licence</span>
+    <span><span data-site-name>Your Product</span> &middot; MIT licence</span>
     <span class="foot-links">
-      <a href="https://example.com/source">Source</a>
-      <a href="https://example.com/changelog">Changelog</a>
-      <a href="https://example.com/security">Security</a>
+      <a data-link="source" href="https://example.com/source">Source</a>
+      <a data-link="changelog" href="https://example.com/changelog">Changelog</a>
+      <a data-link="security" href="https://example.com/security">Security</a>
     </span>
   </div>
 </footer>

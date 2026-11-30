@@ -19,9 +19,11 @@ Made for [HashCortX](https://hashcortx.com), open for yours.
 <img alt="Light and dark" src="https://img.shields.io/badge/theme-light%20%2B%20dark-2d333b?style=flat-square">
 <a href="https://hashcortx.com"><img alt="Made for HashCortX" src="https://img.shields.io/badge/made%20for-HashCortX-238636?style=flat-square"></a>
 
+<a href="#see-it-built">Demo</a> &middot;
 <a href="#quick-start">Quick start</a> &middot;
 <a href="#what-you-get">What you get</a> &middot;
 <a href="#use-it-with-a-coding-agent">Use it with a coding agent</a> &middot;
+<a href="docs/GUIDE.md">Website and search guide</a> &middot;
 <a href="#make-it-yours">Make it yours</a>
 
 </div>
@@ -52,10 +54,30 @@ Most landing-page templates look like landing-page templates. This one is built 
 <tr><td width="28%" valign="top"><b>A dropdown list</b></td><td valign="top">A pill that opens a short list of links. It glides open, closes on a click elsewhere or Escape, scrolls inside itself if the list is long, and works with the keyboard.</td></tr>
 <tr><td width="28%" valign="top"><b>Quiet scroll bars</b></td><td valign="top">Slim, rounded, with no track, in a grey that follows light and dark, darker as you reach for them.</td></tr>
 <tr><td width="28%" valign="top"><b>Tokens, not magic numbers</b></td><td valign="top">Colour, type, radius and width live in one block at the top of <code>site/styles.css</code>. Change that block and the whole site follows.</td></tr>
-<tr><td width="28%" valign="top"><b>Found by search and by assistants</b></td><td valign="top">Title, description, canonical link, social card tags, structured data, a sitemap, <code>robots.txt</code> and an <code>llms.txt</code> written for AI assistants.</td></tr>
+<tr><td width="28%" valign="top"><b>One settings file</b></td><td valign="top"><code>site.config.json</code> holds the name, address, title, description, banner, links and videos. <code>npm run apply</code> writes them into the page, the sitemap, <code>robots.txt</code> and the web manifest, and is safe to repeat.</td></tr>
+<tr><td width="28%" valign="top"><b>Favicons, done fully</b></td><td valign="top">An SVG, an ICO and PNGs at 16, 32, 48, 96, 192 and 512, an Apple touch icon and a web manifest, all linked and checked for the right size.</td></tr>
+<tr><td width="28%" valign="top"><b>Banners</b></td><td valign="top">A 1200 x 630 social banner with an editable source page, and an announcement strip you can switch on or off in the settings.</td></tr>
+<tr><td width="28%" valign="top"><b>Videos that load on request</b></td><td valign="top">A poster and a play button. Nothing from the video service loads until a visitor presses play, and each video gets its own structured data.</td></tr>
+<tr><td width="28%" valign="top"><b>Links, managed once</b></td><td valign="top">Source, changelog, security, docs and community addresses live in the settings and fill every matching link on the page.</td></tr>
+<tr><td width="28%" valign="top"><b>A complete search guide</b></td><td valign="top"><a href="docs/GUIDE.md">docs/GUIDE.md</a> covers titles, descriptions, favicons, social images, videos, links, structured data, a launch checklist and what no template can promise. <code>npm run check</code> enforces the parts a machine can.</td></tr>
 <tr><td width="28%" valign="top"><b>Accessible by default</b></td><td valign="top">A skip link, visible focus, real buttons, tabs that work with the arrow keys, native FAQ disclosure, and motion that switches off for anyone who asks for less.</td></tr>
 <tr><td width="28%" valign="top"><b>Rules that check themselves</b></td><td valign="top"><code>npm run check</code> verifies the copyright line, links, assets, one <code>h1</code> per page, no emoji, and that the site does not use the name of the project this template was made for.</td></tr>
 </table>
+
+## See it built
+
+A small demo site, made with this template and nothing else: [examples/demo](examples/demo). **Tidewell** is a made-up notes app. Its words, palette, favicon, social banner and video poster are its own, and its structure and code are the template's. It shows what an adapted site looks like, and it passes the same `npm run check` as the template.
+
+<table>
+<tr>
+<td width="50%"><img src="docs/assets/demo-light.png" alt="The Tidewell demo site in light mode: a headline with a marker highlight, a drawn app screenshot, figures and features" width="100%"></td>
+<td width="50%"><img src="docs/assets/demo-dark.png" alt="The Tidewell demo site in dark mode" width="100%"></td>
+</tr>
+</table>
+
+```bash
+npm run demo     # http://127.0.0.1:4173 serves examples/demo/site
+```
 
 ## Quick start
 
@@ -63,10 +85,16 @@ Most landing-page templates look like landing-page templates. This one is built 
 git clone https://github.com/Hash-7777/HashCortX-Website-Template.git
 cd HashCortX-Website-Template
 npm run dev      # http://127.0.0.1:4173
-npm run check    # the template's own rules
 ```
 
-Edit `site/index.html`, then upload the contents of `site/` to any static host. There is nothing to build.
+Then, in this order:
+
+1. Edit `site.config.json`: your name, address, title, description, links and videos.
+2. Edit `site/index.html`: the words, the screenshot, the sections you keep.
+3. Replace the favicon, the social banner and the video posters with your own. [docs/GUIDE.md](docs/GUIDE.md) says how.
+4. `npm run apply` writes your settings into the page, sitemap, `robots.txt` and manifest.
+5. `npm run check` must print `0 failed`.
+6. Upload the contents of `site/` to any static host. There is nothing to build.
 
 ## Use it with a coding agent
 
@@ -117,21 +145,28 @@ Keep the copyright line in every file you keep. Run npm run check when you are d
 
 ### How to know it worked
 
-Run `npm run dev` and look at the site in light and dark, at desktop and phone width. Run `npm run check`: it must print `0 failed`. The check fails if a file lost its copyright line, if the name of the project this template was made for is on the page, if an emoji slipped in, or if the page links to a file that does not exist.
+Run `npm run apply`, then `npm run dev` and look at the site in light and dark, at desktop and phone width. Run `npm run check`: it must print `0 failed`. The check fails if a file lost its copyright line, if the name of the project this template was made for is on the page, if an emoji slipped in, or if the page links to a file that does not exist.
 
 ## What is inside
 
 ```text
+site.config.json  the settings: name, address, title, description, banner, links, videos
 site/
   index.html      the page, all text in one file so crawlers read every word
   styles.css      tokens first, then base, type, buttons, sections, motion, small screens
   boot.js         picks the theme before anything is drawn
   main.js         theme switch, menu, tabs, copy buttons, reveal on scroll
   assets/         a placeholder screenshot to replace
-  favicon.svg  robots.txt  sitemap.xml  llms.txt  _headers
+  favicon.svg  favicon.ico  favicon-*.png  apple-touch-icon.png  site.webmanifest
+  robots.txt  sitemap.xml  llms.txt  _headers
+social/
+  social-card-source.html   the page the 1200 x 630 social banner is made from
 scripts/
+  apply.mjs       writes the settings into the site
+  check.mjs       the template's rules and the search basics, as code
   serve.mjs       a tiny local server, 127.0.0.1 only
-  check.mjs       the template's rules, as code
+examples/demo/    a finished demo site made with the template
+docs/GUIDE.md     the website and search guide
 AGENTS.md         instructions for the agent adapting it
 TRADEMARKS.md     what the licence does not cover
 ```

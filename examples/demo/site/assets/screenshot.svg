@@ -1,0 +1,40 @@
+<!-- Site template by Seif Hashish. Copyright (c) 2026 Seif Hashish. MIT License, see LICENSE. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-label="A drawn picture of Tidewell: a list of notes on the left and an open note on the right">
+  <rect width="1600" height="1000" fill="#eaf1ee"/>
+  <g font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+    <rect x="80" y="80" width="1440" height="840" rx="14" fill="#fcfefd" stroke="#c3d0ca" stroke-width="2"/>
+    <path d="M440 80v840M80 160h1440" stroke="#dbe4df" stroke-width="2"/>
+    <circle cx="116" cy="120" r="8" fill="#c3d0ca"/><circle cx="144" cy="120" r="8" fill="#c3d0ca"/><circle cx="172" cy="120" r="8" fill="#c3d0ca"/>
+    <text x="480" y="125" font-size="24" fill="#5f716b">Harbour notes</text>
+    <text x="120" y="215" font-size="22" font-weight="600" fill="#10201c">Notes</text>
+    <g font-size="22" fill="#2f423d">
+      <rect x="104" y="244" width="312" height="56" rx="10" fill="rgba(11,107,92,.12)"/>
+      <text x="124" y="280" font-weight="600" fill="#0b6b5c">Harbour notes</text>
+      <text x="124" y="344">Reading list</text>
+      <text x="124" y="400">Trip to the coast</text>
+      <text x="124" y="456">Recipes to try</text>
+      <text x="124" y="512">Ideas for the garden</text>
+      <text x="124" y="568">Meeting, Tuesday</text>
+    </g>
+    <text x="480" y="260" font-size="52" font-weight="600" fill="#10201c" letter-spacing="-1.5">Harbour notes</text>
+    <g fill="#c3d0ca">
+      <rect x="480" y="300" width="900" height="14" rx="7"/>
+      <rect x="480" y="336" width="840" height="14" rx="7"/>
+      <rect x="480" y="372" width="880" height="14" rx="7"/>
+    </g>
+    <text x="480" y="456" font-size="26" fill="#2f423d">The ferry leaves at nine. See</text>
+    <rect x="808" y="428" width="196" height="40" rx="8" fill="rgba(11,107,92,.12)"/>
+    <text x="824" y="456" font-size="24" fill="#0b6b5c">[[Trip to the coast]]</text>
+    <text x="1016" y="456" font-size="26" fill="#2f423d">for the plan.</text>
+    <g fill="#c3d0ca">
+      <rect x="480" y="500" width="860" height="14" rx="7"/>
+      <rect x="480" y="536" width="780" height="14" rx="7"/>
+      <rect x="480" y="572" width="820" height="14" rx="7"/>
+    </g>
+    <text x="480" y="680" font-size="22" font-weight="600" fill="#5f716b">Linked from</text>
+    <g font-size="22" fill="#0b6b5c">
+      <text x="480" y="724">Reading list</text>
+      <text x="480" y="764">Meeting, Tuesday</text>
+    </g>
+  </g>
+</svg>

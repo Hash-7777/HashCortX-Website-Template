@@ -1,0 +1,8 @@
+<!-- Site template by Seif Hashish. Copyright (c) 2026 Seif Hashish. MIT License, see LICENSE. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="Placeholder for a video poster">
+  <rect width="1280" height="720" fill="#14130f"/>
+  <g fill="none" stroke="#34342d" stroke-width="2">
+    <rect x="60" y="60" width="1160" height="600" rx="12"/>
+  </g>
+  <text x="640" y="400" text-anchor="middle" font-family="system-ui, sans-serif" font-size="34" fill="#8f8d84">Replace with a video poster, 1280 x 720</text>
+</svg>

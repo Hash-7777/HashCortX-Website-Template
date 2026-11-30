@@ -1,0 +1,31 @@
+<!doctype html>
+<!--
+  Site template by Seif Hashish. Copyright (c) 2026 Seif Hashish. MIT License, see LICENSE.
+  The page the social preview image is made from. Edit the words and colours, then render it at
+  exactly 1200 x 630 and save the result as site/assets/social-card.png (see docs/GUIDE.md, "Social banner").
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Social card source</title>
+<style>
+  :root { --bg: #f5f8f6; --text: #10201c; --muted: #5f716b; --line: #c3d0ca; --accent: #0b6b5c; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 1200px; height: 630px; }
+  body { background: var(--bg); color: var(--text); font-family: "Geist", system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; position: relative; overflow: hidden; }
+  .frame { position: absolute; inset: 28px; border: 1px solid var(--line); border-radius: 22px; }
+  .mark { position: absolute; left: 88px; top: 92px; width: 84px; height: 84px; border-radius: 20px; background: #0b6b5c; display: grid; place-items: center; }
+  .mark svg { width: 48px; height: 48px; }
+  h1 { position: absolute; left: 88px; top: 220px; margin: 0; font-size: 96px; line-height: 1.02; letter-spacing: -.045em; font-weight: 600; max-width: 900px; }
+  p { position: absolute; left: 90px; top: 360px; margin: 0; font-size: 34px; line-height: 1.35; color: var(--muted); max-width: 860px; }
+  .foot { position: absolute; left: 90px; bottom: 76px; font-size: 24px; font-weight: 500; color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="frame"></div>
+<div class="mark"><svg viewBox="0 0 64 64" style="width:56px;height:56px"><path d="M10 40c8-10 14-10 22 0s14 10 22 0" fill="none" stroke="#f5f8f6" stroke-width="6" stroke-linecap="round"/><path d="M10 24c8-10 14-10 22 0s14 10 22 0" fill="none" stroke="#f5f8f6" stroke-width="6" stroke-linecap="round" opacity=".55"/></svg></div>
+<h1>Tidewell</h1>
+<p>A quiet notes app that keeps everything on your device.</p>
+<div class="foot">demo.example.com</div>
+</body>
+</html>
