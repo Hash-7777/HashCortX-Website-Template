@@ -188,6 +188,6 @@ If this saves you an afternoon, a star on either repository is the best thanks.
 
 **HashCortX Website Template** &middot; by [Seif Hashish](https://github.com/Hash-7777) &middot; [MIT](LICENSE)
 
-[HashCortX](https://hashcortx.com) &middot; [Source of HashCortX](https://github.com/Hash-7777/HashCortX) &middot; [Hacker News](https://news.ycombinator.com/item?id=50536100)
+[HashCortX](https://hashcortx.com) &middot; [Source of HashCortX](https://github.com/Hash-7777/HashCortX) &middot; [HashCortX 4.5 discussion](https://news.ycombinator.com/item?id=50536100)
 
 </div>

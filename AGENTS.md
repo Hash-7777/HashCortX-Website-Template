@@ -18,7 +18,7 @@ Everything a visitor can read or see. Every word in `site/index.html` is a place
 
 | Where | What to do |
 |---|---|
-| `<title>`, `description`, Open Graph and Twitter tags | Write them for the product. Description: 120 to 155 characters, one claim. |
+| `<title>`, `description`, the social preview tags (`og:` and `twitter:`) | Write them for the product. Description: 120 to 155 characters, one claim. |
 | `application/ld+json` block | Fill it with true facts only: name, category, systems, price, url. |
 | Hero `h1`, `.lede`, buttons, `.meta` | The product's one thing, in plain words. |
 | `.figures` | Real numbers the person can stand behind. Delete the strip if there are none. |

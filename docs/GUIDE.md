@@ -66,14 +66,7 @@ When someone shares your link, chat and social sites show a preview card built f
 - **Text.** Large and short: the name, the one line, the address. It is read at thumbnail size.
 - **Alt text.** `social.alt` is written to `og:image:alt` and `twitter:image:alt`. Describe what the image says.
 - **Width and height tags.** Written for you from `social.width` and `social.height`, and they must match the file.
-- **Making it.** Edit `social/social-card-source.html`, then render it at exactly 1200 x 630 and save the result as `site/assets/social-card.png`. With a desktop Chrome, for example:
-
-```bash
-"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --disable-gpu \
-  --hide-scrollbars --window-size=1200,630 --virtual-time-budget=4000 \
-  --screenshot=site/assets/social-card.png "file://$PWD/social/social-card-source.html"
-```
-
+- **Making it.** Edit `social/social-card-source.html`, then render that page at exactly 1200 x 630 with any browser's headless screenshot mode or a screenshot tool set to that window size, and save the result as `site/assets/social-card.png`. Check the file really is 1200 x 630; `npm run check` does.
 - **Caches.** Sites that show previews keep them. When you change the image, give the file a new name (for example `social-card-2.png`), update `social.image`, and run `npm run apply`, so they fetch the new one.
 
 ## The announcement banner

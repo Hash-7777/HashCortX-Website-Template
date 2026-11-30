@@ -39,7 +39,7 @@ done <<< "$staged"
 added="$(git diff --cached --diff-filter=ACM -U0 | grep '^+' | grep -v '^+++' || true)"
 check_pattern() { printf '%s' "$added" | grep -qE "$1" && problem "$2"; }
 check_pattern '\bsk-[A-Za-z0-9_-]{20,}'      "an API key"
-check_pattern 'AIza[A-Za-z0-9_-]{30,}'       "a Google key"
+check_pattern 'AIza[A-Za-z0-9_-]{30,}'       "a cloud service key"
 check_pattern 'gh[pousr]_[A-Za-z0-9]{30,}'   "a GitHub token"
 check_pattern 'AKIA[A-Z0-9]{16}'             "a cloud access key id"
 check_pattern 'xox[abprs]-[A-Za-z0-9-]{10,}' "a chat token"
