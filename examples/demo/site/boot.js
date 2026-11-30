@@ -17,4 +17,9 @@
   f.rel = "stylesheet";
   f.href = "https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap";
   document.head.appendChild(f);
+
+  /* Safety net: if main.js has not run after four seconds, drop the scripted state so every block shows. */
+  window.setTimeout(function () {
+    if (!window.__siteReady) root.className = root.className.replace(/\bjs\b/, "").trim();
+  }, 4000);
 })();

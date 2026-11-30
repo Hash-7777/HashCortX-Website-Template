@@ -321,16 +321,33 @@
     field.ripple(e.clientX, e.clientY);
   });
 
-  /* Sections rise in as they enter the screen. Without the observer, or with reduced motion, they are simply shown. */
-  var items = doc.querySelectorAll(".reveal");
-  if ("IntersectionObserver" in window && !reduce) {
+  /* Sections rise in as they enter the screen, with as little work as possible:
+     everything starts visible; the first real scroll marks only the blocks still below the screen;
+     each one is watched until it appears, then released, so nothing is left hidden or promoted to its own layer. */
+  var items = Array.prototype.slice.call(doc.querySelectorAll(".reveal"));
+  if (!reduce && items.length && "IntersectionObserver" in window) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
-        if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+        if (!en.isIntersecting) return;
+        var el = en.target;
+        io.unobserve(el);
+        el.classList.add("in");
+        window.setTimeout(function () { el.classList.remove("pending", "in"); }, 1000);
       });
-    }, { threshold: 0.12 });
-    Array.prototype.forEach.call(items, function (el) { io.observe(el); });
-  } else {
-    Array.prototype.forEach.call(items, function (el) { el.classList.add("in"); });
+    }, { rootMargin: "0px 0px -6% 0px", threshold: 0.01 });
+    var armed = false;
+    var arm = function () {
+      if (armed) return;
+      armed = true;
+      window.removeEventListener("scroll", arm);
+      var h = window.innerHeight;
+      items.forEach(function (el) {
+        if (el.getBoundingClientRect().top > h + 40) { el.classList.add("pending"); io.observe(el); }
+      });
+    };
+    window.addEventListener("scroll", arm, { passive: true });
   }
+
+  /* Tells boot.js the script ran, so its safety net stays quiet. */
+  window.__siteReady = true;
 })();

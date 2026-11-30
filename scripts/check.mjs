@@ -7,7 +7,8 @@
 //   4. Settings are valid, and the site matches them (if not: run npm run apply).
 //   5. Search basics: title, description, canonical, one h1, language, viewport, structured data that parses.
 //   6. Icons exist at the right sizes, the manifest is valid, the social image is 1200 x 630.
-//   7. Every local link and asset exists, images have alt and size, external new-tab links carry rel="noopener".
+//   7. Low-power rules: no backdrop blur, one will-change, only cheap animations, weak-machine and reduced-motion handling kept.
+//   8. Every local link and asset exists, images have alt and size, external new-tab links carry rel="noopener".
 import { readdir, readFile, stat } from 'node:fs/promises';
 import { join, relative, resolve, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -120,6 +121,23 @@ for (const dir of projects) {
   const social = await pngSize(join(site, c.social.image)).catch(() => null);
   test(social && social[0] === c.social.width && social[1] === c.social.height, at(`${c.social.image} must exist and match social.width and social.height`));
   test(c.social.width === 1200 && c.social.height === 630, at('the social image should be 1200 x 630'));
+
+  // low-power rules: the tricks that keep the page light on any device
+  const css = await readFile(join(site, 'styles.css'), 'utf8');
+  const js = await readFile(join(site, 'main.js'), 'utf8');
+  const boot = await readFile(join(site, 'boot.js'), 'utf8');
+  test(!/backdrop-filter/.test(css), at('styles.css uses backdrop-filter, which is costly on weak graphics chips'));
+  test(!/mix-blend-mode/.test(css.replace(/[^\n]*view-transition[^\n]*/g, '')), at('styles.css uses mix-blend-mode outside the theme transition'));
+  test((css.match(/will-change/g) || []).length <= 1, at('will-change is used on more than the one dot canvas; each use keeps a layer in memory'));
+  for (const k of css.matchAll(/@keyframes\s+([\w-]+)\s*\{((?:[^{}]*\{[^{}]*\})*)\}/g)) {
+    const props = [...k[2].matchAll(/([a-z-]+)\s*:/g)].map((p) => p[1]);
+    test(props.every((p) => ['transform', 'opacity', 'background-size'].includes(p)), at(`@keyframes ${k[1]} animates ${props.join(', ')}; animate only transform and opacity (background-size is allowed for the headline marker)`));
+  }
+  test(/deviceMemory/.test(js) && /hardwareConcurrency/.test(js), at('main.js must keep the weak-machine check that lowers the dot canvas resolution'));
+  test(/prefers-reduced-motion/.test(js) && /prefers-reduced-motion/.test(css), at('reduced motion must be honoured in both main.js and styles.css'));
+  test(/passive: true/.test(js), at('scroll and pointer listeners must be passive'));
+  test(/__siteReady/.test(js) && /__siteReady/.test(boot), at('boot.js safety net and main.js ready flag must both be kept'));
+  test(/\.reveal\.pending/.test(css), at('reveal blocks must be visible by default and hidden only once marked pending'));
 
   // links and images
   for (const m of html.matchAll(/(?:href|src)="([^"#:]+?)"/g)) {

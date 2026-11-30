@@ -125,6 +125,7 @@ Keep these true:
 | Image `alt`, `width` and `height` | the page | Accessibility, and no layout jump while images load |
 | A viewport tag and a layout that works at phone width | the page | Most visits are on phones |
 | Fonts that do not block the first paint | `boot.js` | The page shows at once in the system font and swaps |
+| A light page on weak devices | see Speed on every device | Speed is part of how a page is judged and how it feels |
 | HTTPS and one preferred host name | your host | Redirect `http` to `https`, and the host you do not use to the one you do |
 | A real `404` page | your host | A missing address should say so |
 
@@ -138,6 +139,22 @@ Keep these true:
 ### `llms.txt`
 
 `site/llms.txt` is a plain-text summary of the site written for AI assistants. It is a convention, not a standard, and nothing guarantees that any particular assistant reads it. It costs nothing to keep accurate, and it is a good place to state the facts you want repeated.
+
+## Speed on every device
+
+The page is built to stay light on a weak phone, an old laptop and a machine with a slow graphics chip. These choices are deliberate, and `npm run check` fails if one is removed.
+
+- **The resting dots are a picture.** The browser draws the dot grid as a tiled background that scrolls with the page, so scrolling costs nothing extra. The canvas paints only what moves: the opening wave, the dots around the cursor and click ripples.
+- **Nothing draws when nothing moves.** The canvas loop stops as soon as everything is at rest, and cursor effects pause while the page scrolls and return a moment after.
+- **Weak machines draw less.** With little memory or few processor cores the canvas is drawn at normal resolution, a quarter of the pixels of a high-density screen. Everywhere the density is capped at 2.
+- **Only cheap animations.** Animations change `transform` and `opacity`, which a graphics chip can do without redrawing. The one exception is the headline marker (`background-size`), which runs once over a small area. No animated blur, shadow or size.
+- **No backdrop blur, no blend modes, one `will-change`.** These are the effects that freeze older graphics chips, so the header is a plain solid colour and only the dot canvas is promoted to its own layer.
+- **Content is visible by default.** Blocks that rise in as you scroll are hidden only after the first real scroll, only if they are still below the screen, and are released once shown. A slow script, no script or a printed page never leaves text invisible. If `main.js` has not run after four seconds, `boot.js` drops the scripted state so everything shows.
+- **Reduced motion is honoured.** Visitors who ask for less motion get no opening wave, no ripples, no rising blocks and no marker wipe, and the dots stay as a still picture.
+- **Fonts and videos wait.** Fonts load after the first paint with system fonts as the fallback, and a video loads nothing until it is played.
+- **Listeners are passive.** Scroll, pointer and touch listeners never block scrolling.
+
+When you add something new, keep to the same rules: animate `transform` and `opacity` only, avoid blur and blend modes, and test on the slowest device you have.
 
 ## Launch checklist
 

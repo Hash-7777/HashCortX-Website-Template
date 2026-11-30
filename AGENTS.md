@@ -57,6 +57,7 @@ Make real choices of your own in each of these, not small tweaks:
 - Do not add a framework, a build step or a dependency. The page is static on purpose.
 - Do not add gradients on buttons, glows, shine sweeps, coloured side borders or a different decorative icon on every card. The design is restrained, and so should the result be.
 - Do not state anything the product does not do. A claim is a promise: if it is planned and not shipped, say planned. Measure a number before you write it.
+- Do not add anything heavy. Animate `transform` and `opacity` only. No backdrop blur, no blend modes, no animated shadows or filters, at most one `will-change` (the dot canvas), and keep the weak-machine check, the passive listeners, the reduced-motion handling and the `boot.js` safety net. `npm run check` enforces these; see "Speed on every device" in `docs/GUIDE.md`.
 - Do not add trackers, analytics or third-party scripts unless the person asks, and then say so on the page.
 
 ## When you are done
