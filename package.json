@@ -1,0 +1,14 @@
+{
+  "name": "hashcortx-website-template",
+  "version": "1.0.0",
+  "description": "An open-source product website template: a static page with no build step, made to be adapted by a person or a coding agent.",
+  "author": "Seif Hashish",
+  "license": "MIT",
+  "private": false,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "check": "node scripts/check.mjs"
+  },
+  "engines": { "node": ">=18" }
+}

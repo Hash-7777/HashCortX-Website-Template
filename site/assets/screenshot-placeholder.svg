@@ -1,0 +1,18 @@
+<!-- Site template by Seif Hashish. Copyright (c) 2026 Seif Hashish. MIT License, see LICENSE. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-label="Placeholder for a product screenshot">
+  <rect width="1600" height="1000" fill="#f1efe8"/>
+  <g fill="none" stroke="#cfcbbf" stroke-width="2">
+    <rect x="80" y="80" width="1440" height="840" rx="12"/>
+    <path d="M80 160h1440M420 160v760"/>
+  </g>
+  <g fill="#e4e1d8">
+    <rect x="120" y="210" width="240" height="18" rx="9"/>
+    <rect x="120" y="260" width="200" height="18" rx="9"/>
+    <rect x="120" y="310" width="220" height="18" rx="9"/>
+    <rect x="480" y="210" width="640" height="26" rx="13"/>
+    <rect x="480" y="280" width="960" height="16" rx="8"/>
+    <rect x="480" y="320" width="900" height="16" rx="8"/>
+    <rect x="480" y="360" width="820" height="16" rx="8"/>
+  </g>
+  <text x="800" y="640" text-anchor="middle" font-family="system-ui, sans-serif" font-size="40" fill="#6a675f">Replace with a screenshot, 1600 x 1000</text>
+</svg>

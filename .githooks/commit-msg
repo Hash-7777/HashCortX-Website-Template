@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+#
+# Site template by Seif Hashish. Copyright (c) 2026 Seif Hashish. MIT License, see LICENSE.
+#
+# Refuses a commit message that carries a picture typed as text, or an AI
+# attribution line. A commit message is public the moment it is pushed and is
+# copied into every fork, so it is judged here, before it exists.
+#
+# Install (per clone, git does not carry hooks):
+#
+#   git config core.hooksPath .githooks
+#
+# To get past it deliberately: `git commit --no-verify`. That is the repository
+# owner's decision, so it is left possible and left loud.
+#
+set -uo pipefail
+
+msg_file="$1"
+[ -f "$msg_file" ] || exit 0
+body="$(sed -e '/^#/d' -e '/^diff --git /,$d' "$msg_file")"
+fail=0
+
+found="$(printf '%s' "$body" | node -e "
+const MARKS = '✓✔✗✘✕✖✦✧★☆❯❮·•—–…';
+const PICTURE = new RegExp('(?![' + MARKS + '])[\\\\u{1F000}-\\\\u{1FAFF}\\\\u{1F1E6}-\\\\u{1F1FF}\\\\u{2600}-\\\\u{27BF}\\\\u{2B00}-\\\\u{2BFF}\\\\u{FE0F}]', 'u');
+let text = '';
+process.stdin.on('data', (d) => { text += d; });
+process.stdin.on('end', () => {
+  text.split('\n').forEach((line, i) => { const m = line.match(PICTURE); if (m) console.log('line ' + (i + 1) + ': ' + m[0]); });
+});
+" 2>/dev/null)"
+if [ -n "$found" ]; then
+  printf '\nThis commit was refused. The message carries a picture typed as text:\n\n%s\n\nSay it in words. Nothing has been committed.\n' "$found" >&2
+  fail=1
+fi
+
+if printf '%s' "$body" | grep -qiE '^(co-authored-by:|generated with|signed-off-by:.*(bot|assistant))'; then
+  printf '\nThis commit was refused. The message carries an attribution trailer. The author is the developer alone.\n' >&2
+  fail=1
+fi
+
+exit "$fail"

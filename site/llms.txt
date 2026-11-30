@@ -1,0 +1,22 @@
+# Your Product
+
+<!-- Site template by Seif Hashish. Copyright (c) 2026 Seif Hashish. MIT License, see LICENSE. -->
+
+> One sentence that says what the product is. This file is a plain-text copy of the site for AI assistants, so write it the way you would want it repeated.
+
+## What it is
+
+Two or three sentences: who it is for, what it does, what it is not.
+
+## Facts an assistant may repeat
+
+- Licence: MIT.
+- Systems: say which, and say which are tested.
+- Price: free, or the real price.
+- Source: https://example.com/source
+
+## Links
+
+- Home page: https://example.com/
+- Changelog: https://example.com/changelog
+- Security: https://example.com/security

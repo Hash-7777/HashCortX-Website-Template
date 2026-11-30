@@ -1,0 +1,55 @@
+#!/usr/bin/env bash
+#
+# Site template by Seif Hashish. Copyright (c) 2026 Seif Hashish. MIT License, see LICENSE.
+#
+# Refuses a commit that would put a secret, a private note or build output into
+# this repository, then runs the template's own check. Judges only what is
+# STAGED. To get past it deliberately: `git commit --no-verify`.
+#
+set -uo pipefail
+
+fail=0
+problem() {
+  [ "$fail" -eq 0 ] && printf '\nThis commit was refused. What is wrong:\n\n' >&2
+  fail=1
+  printf '  %s\n' "$1" >&2
+}
+
+staged="$(git diff --cached --name-only --diff-filter=ACM)"
+[ -z "$staged" ] && exit 0
+
+while IFS= read -r file; do
+  case "$file" in
+    *.local.md) problem "$file is a local-only note and must never be committed." ;;
+    .env|.env.*) [ "$file" = ".env.example" ] || problem "$file may hold real secrets." ;;
+    *.p12|*.pem|*.key|*.p8) problem "$file is key material and must never be committed." ;;
+    *.DS_Store) problem "$file is macOS junk." ;;
+    node_modules/*|dist/*) problem "$file is a dependency or build output." ;;
+    *\ 2.*) problem "$file looks like an iCloud conflict copy." ;;
+  esac
+done <<< "$staged"
+
+while IFS= read -r file; do
+  [ -f "$file" ] || continue
+  bytes=$(wc -c <"$file" | tr -d ' ')
+  [ "$bytes" -gt $((2 * 1024 * 1024)) ] && problem "$file is over 2 MB. A template holds sources, not large binaries."
+done <<< "$staged"
+
+# Secret-shaped strings, matched by pattern and only on added lines.
+added="$(git diff --cached --diff-filter=ACM -U0 | grep '^+' | grep -v '^+++' || true)"
+check_pattern() { printf '%s' "$added" | grep -qE "$1" && problem "$2"; }
+check_pattern '\bsk-[A-Za-z0-9_-]{20,}'      "an API key"
+check_pattern 'AIza[A-Za-z0-9_-]{30,}'       "a Google key"
+check_pattern 'gh[pousr]_[A-Za-z0-9]{30,}'   "a GitHub token"
+check_pattern 'AKIA[A-Z0-9]{16}'             "a cloud access key id"
+check_pattern 'xox[abprs]-[A-Za-z0-9-]{10,}' "a chat token"
+check_pattern 'BEGIN [A-Z ]*PRIVATE KEY'     "a private key block"
+check_pattern '/Users/[A-Za-z0-9._-]+/'      "a path on the developer's machine"
+
+if [ "$fail" -ne 0 ]; then
+  printf '\nNothing has been committed. Unstage what should not be there: git restore --staged <file>\n' >&2
+  exit 1
+fi
+
+node scripts/check.mjs >/dev/null 2>&1 || { printf '\nnpm run check fails. Run it to see why. Nothing has been committed.\n' >&2; exit 1; }
+exit 0

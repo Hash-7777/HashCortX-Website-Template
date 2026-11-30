@@ -1,0 +1,177 @@
+<!doctype html>
+<!--
+  Site template by Seif Hashish. Copyright (c) 2026 Seif Hashish. MIT License, see LICENSE.
+  Every word below is a placeholder. Replace the text, the colours in styles.css and the
+  assets, and keep the structure that suits your product. Read AGENTS.md before you start.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Your Product: one clear line about what it does</title>
+  <meta name="description" content="One or two sentences, up to about 155 characters, that say what the product is, who it is for and why it is different." />
+  <link rel="canonical" href="https://example.com/" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <meta name="theme-color" content="#fbfaf7" />
+  <meta name="robots" content="index,follow,max-image-preview:large" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Your Product" />
+  <meta property="og:title" content="Your Product: one clear line about what it does" />
+  <meta property="og:description" content="The same sentence as the description above." />
+  <meta property="og:url" content="https://example.com/" />
+  <meta property="og:image" content="https://example.com/assets/social-card.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Your Product",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "macOS, Windows, Linux",
+    "description": "The same sentence as the description above.",
+    "url": "https://example.com/",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+
+  <script src="boot.js"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="wordmark" href="#top">Your Product</a>
+    <nav class="nav" id="nav" aria-label="Sections">
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#install">Install</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="top-actions">
+      <button class="theme-btn" type="button" aria-label="Switch between light and dark"><span></span></button>
+      <a class="btn btn-primary btn-sm" href="#install">Get it</a>
+      <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <h1>Say the one thing your product does.</h1>
+    <p class="lede">Two sentences that a stranger can repeat to a friend. Who it is for, what it replaces, and the single reason it is better. No list of buzzwords.</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="#install">Download</a>
+      <a class="btn btn-secondary" href="#how">See how it works</a>
+    </div>
+    <p class="meta">Free and open source &middot; Version 0.0.0 &middot; macOS, Windows and Linux</p>
+    <div class="shot reveal">
+      <img src="assets/screenshot-placeholder.svg" width="1600" height="1000" alt="Replace this with a real screenshot of the product" />
+    </div>
+  </div>
+</section>
+
+<section class="figures-sec" aria-label="In numbers">
+  <div class="wrap">
+    <div class="figures reveal">
+      <div><span class="n">000</span><span class="l">a real number you can stand behind</span></div>
+      <div><span class="n">00 s</span><span class="l">time to the first result</span></div>
+      <div><span class="n">0</span><span class="l">accounts, servers or trackers</span></div>
+      <div><span class="n">MIT</span><span class="l">licence, the source is open</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="features">
+  <div class="wrap">
+    <p class="label">Features</p>
+    <h2>Three reasons, each in plain words.</h2>
+    <div class="cols reveal">
+      <div><h3>The first reason</h3><p>One short paragraph. Say what the feature does for the person using it, not how it is built.</p></div>
+      <div><h3>The second reason</h3><p>Prefer a concrete claim you can prove to a vague one. A number, a limit, a thing it refuses to do.</p></div>
+      <div><h3>The third reason</h3><p>Keep every claim true. If something is planned and not shipped, say planned.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="how">
+  <div class="wrap">
+    <p class="label">How it works</p>
+    <h2>From first launch to done, in three steps.</h2>
+    <ol class="steps reveal">
+      <li><div><h3>Start</h3><p>What the person does first, in one sentence.</p></div></li>
+      <li><div><h3>Do the work</h3><p>The middle step, where the product earns its place.</p></div></li>
+      <li><div><h3>Keep the result</h3><p>What they walk away with, and where it lives.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" id="install">
+  <div class="wrap">
+    <p class="label">Install</p>
+    <h2>Pick your system.</h2>
+    <div data-tabs class="reveal">
+      <div class="tabs" role="tablist" aria-label="Install options">
+        <button class="tab" role="tab" id="t-mac" aria-controls="p-mac" aria-selected="true">macOS</button>
+        <button class="tab" role="tab" id="t-win" aria-controls="p-win" aria-selected="false">Windows</button>
+        <button class="tab" role="tab" id="t-src" aria-controls="p-src" aria-selected="false">From source</button>
+      </div>
+      <div class="panel-box" role="tabpanel" id="p-mac" aria-labelledby="t-mac">
+        <div class="cmd"><code data-p="$">brew install your-product</code><button class="copy" type="button">Copy</button></div>
+        <p class="label">Replace the command with your real one, or link to your releases page.</p>
+      </div>
+      <div class="panel-box" role="tabpanel" id="p-win" aria-labelledby="t-win" hidden>
+        <div class="cmd"><code data-p="&gt;">winget install YourProduct</code><button class="copy" type="button">Copy</button></div>
+      </div>
+      <div class="panel-box" role="tabpanel" id="p-src" aria-labelledby="t-src" hidden>
+        <div class="cmd"><code data-p="$">git clone https://example.com/your-product.git</code><button class="copy" type="button">Copy</button></div>
+        <div class="cmd"><code data-p="$">cd your-product &amp;&amp; npm install</code><button class="copy" type="button">Copy</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="faq">
+  <div class="wrap">
+    <p class="label">Questions</p>
+    <h2>What people ask first.</h2>
+    <div class="faq reveal">
+      <details><summary>Is it free?</summary><p>Answer in one or two sentences, the way you would say it out loud.</p></details>
+      <details><summary>Does it work offline?</summary><p>Say yes or no first, then the one condition that matters.</p></details>
+      <details><summary>Where does my data go?</summary><p>For a privacy-minded product this is the most important answer on the page. Be exact.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="sec closing" id="get">
+  <div class="wrap reveal">
+    <h2>Ready when you are.</h2>
+    <p class="lede">One closing line that repeats the promise from the top.</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="#install">Download</a>
+      <a class="btn btn-secondary" href="https://example.com/source">Read the source</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span>Your Product &middot; MIT licence</span>
+    <span class="foot-links">
+      <a href="https://example.com/source">Source</a>
+      <a href="https://example.com/changelog">Changelog</a>
+      <a href="https://example.com/security">Security</a>
+    </span>
+  </div>
+</footer>
+
+<script src="main.js" defer></script>
+</body>
+</html>
